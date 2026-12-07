@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="公开演示项目入口，集中访问项目甘特图和座舱 AI 资源看板。">
+  <meta name="description" content="公开演示项目入口，集中访问项目甘特图、座舱 AI 资源看板和座舱开发任务分析。">
   <title>Project Space · 项目统一入口</title>
   <style>
     :root { --ink:#18212f; --muted:#687487; --line:#e4e9ef; --paper:#fbfcfe; --blue:#246bfe; --mint:#159a76; --amber:#c97916; --navy:#14253d; }
@@ -26,13 +26,14 @@
     .stat span { color:var(--muted); font-size:11px; margin-top:3px; display:block; }
     .toolbar { display:flex; align-items:center; justify-content:space-between; gap:18px; margin:10px 0 18px; }
     .toolbar h2 { font-size:18px; margin:0; letter-spacing:-.03em; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-bottom:74px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding-bottom:74px; }
     .card { position:relative; overflow:hidden; min-height:280px; display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s; }
     .card:hover { transform:translateY(-3px); border-color:#c7d5e9; box-shadow:0 14px 34px rgba(24,50,85,.1); }
     .card-visual { height:118px; display:flex; align-items:flex-end; padding:18px 20px; position:relative; overflow:hidden; }
     .card-visual::after { content:""; width:190px; height:190px; border:1px solid rgba(255,255,255,.22); border-radius:50%; position:absolute; right:-58px; top:-90px; }
     .visual-flow { background-image:linear-gradient(90deg,rgba(18,42,70,.92),rgba(18,42,70,.18)),url('./assets/flowplan-preview.png'); background-size:cover; background-position:center 18%; }
     .visual-ai { background-image:linear-gradient(90deg,rgba(6,75,68,.92),rgba(6,75,68,.12)),url('./assets/dashboard-preview.png'); background-size:cover; background-position:center 10%; }
+    .visual-story { background-image:linear-gradient(90deg,rgba(23,107,80,.92),rgba(23,107,80,.12)),url('./assets/cockpit-story-preview.png'); background-size:cover; background-position:center 12%; }
     .visual-label { color:#fff; position:relative; z-index:1; }
     .visual-label .kind { display:block; font-size:10px; opacity:.78; letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; }
     .visual-label strong { font-size:20px; letter-spacing:-.04em; }
@@ -49,6 +50,7 @@
     .action.primary { background:var(--navy); color:#fff; }
     .action.primary:hover { background:var(--blue); }
     footer { border-top:1px solid var(--line); padding:22px 0 28px; color:#8b96a5; font-size:11px; display:flex; justify-content:space-between; }
+    @media (max-width:980px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:760px) { .shell { padding:0 18px; } .topbar { height:64px; } .hero { padding:52px 0 36px; display:block; } .hero-panel { margin-top:34px; } .grid { grid-template-columns:1fr; } .toolbar { align-items:flex-start; flex-direction:column; } footer { display:block; line-height:1.8; } }
   </style>
 </head>
@@ -61,10 +63,10 @@
       <div>
         <p class="eyebrow">A single front door for useful work</p>
         <h1>项目，从这里开始。</h1>
-        <p class="intro">把两个公开演示集中在一个安静、清晰的入口里，直接打开在线工具，开始体验。</p>
-        <div class="stats"><div class="stat"><strong>2</strong><span>公开演示</span></div><div class="stat"><strong>2</strong><span>在线体验</span></div></div>
+        <p class="intro">把三个公开演示集中在一个安静、清晰的入口里，直接打开在线工具，开始体验。</p>
+        <div class="stats"><div class="stat"><strong>3</strong><span>公开演示</span></div><div class="stat"><strong>3</strong><span>在线体验</span></div></div>
       </div>
-      <aside class="hero-panel"><strong>公开演示，直接体验</strong><p>两个项目都可以直接打开使用，无需登录即可体验。</p></aside>
+      <aside class="hero-panel"><strong>公开演示，直接体验</strong><p>三个项目都可以直接打开使用，无需登录即可体验。</p></aside>
     </section>
     <div class="toolbar"><h2>公开演示项目</h2></div>
     <section class="grid" id="project-grid">
@@ -75,6 +77,10 @@
       <article class="card">
         <div class="card-visual visual-ai"><div class="visual-label"><span class="kind">Live product</span><strong>AI Resource</strong></div></div>
         <div class="card-body"><div class="card-title"><h3>座舱 AI 资源看板</h3><span class="badge badge-live">在线体验</span></div><p class="desc">用于研发资源规划的交互式看板，提供投入分析、月度趋势、工作项明细和年度预测视图。</p><div class="tags"><span class="tag">数据看板</span><span class="tag">资源预测</span><span class="tag">合成数据</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/ai-resource-dashboard-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
+      </article>
+      <article class="card">
+        <div class="card-visual visual-story"><div class="visual-label"><span class="kind">Live analytics</span><strong>Story Analytics</strong></div></div>
+        <div class="card-body"><div class="card-title"><h3>座舱开发任务分析</h3><span class="badge badge-live">在线体验</span></div><p class="desc">围绕交付状态、效能、范围负荷和数据质量的交互式看板，支持迭代筛选、指标公式和周报生成。</p><div class="tags"><span class="tag">需求分析</span><span class="tag">流指标</span><span class="tag">周报</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/cockpit-story-analysis-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
       </article>
     </section>
   </main>
