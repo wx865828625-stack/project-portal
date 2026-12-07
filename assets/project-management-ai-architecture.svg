@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">AI 驱动的项目管理体系总体架构</title>
+  <desc id="desc">覆盖总经理、PMO 总监、PMO、项目经理、资源负责人、一线执行和外部协同的通用项目管理架构。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-15%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="7" stdDeviation="10" flood-color="#152b27" flood-opacity="0.11"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#789087"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif; }
+      .title { fill:#fff; font-size:38px; font-weight:700; }
+      .subtitle { fill:#cfe0da; font-size:16px; }
+      .section { fill:#18332c; font-size:17px; font-weight:700; }
+      .section-light { fill:#ffffff; font-size:17px; font-weight:700; }
+      .section-num { fill:#178262; font-size:11px; font-weight:700; letter-spacing:1px; }
+      .role-title { fill:#1f302b; font-size:15px; font-weight:700; }
+      .role-view { fill:#66766f; font-size:11px; }
+      .role-ai { fill:#176b50; font-size:10px; font-weight:700; }
+      .loop-title { fill:#fff; font-size:15px; font-weight:700; }
+      .loop-sub { fill:#c7d9d3; font-size:10px; }
+      .card-title { fill:#20312c; font-size:16px; font-weight:700; }
+      .card-sub { fill:#6a7973; font-size:11px; }
+      .ai-title { fill:#fff; font-size:15px; font-weight:700; }
+      .ai-sub { fill:#d4e1dd; font-size:10px; }
+      .data-title { fill:#20312c; font-size:14px; font-weight:700; }
+      .data-sub { fill:#6a7973; font-size:9px; }
+      .footer { fill:#d8e6e1; font-size:11px; }
+      .section-light-sm { fill:#ffffff; font-size:15px; font-weight:700; }
+    </style>
+  </defs>
+
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f4f7f6" stroke="#f4f7f6" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="94" rx="0" fill="#17332d" stroke="#17332d" stroke-width="0"/>
+<text x="58" y="50" class="title" text-anchor="start">AI 驱动的项目管理体系 · 总体架构</text>
+<text x="58" y="77" class="subtitle" text-anchor="start">覆盖经营决策、项目治理、资源计划、一线交付与智能运营</text>
+<rect x="1258" y="28" width="284" height="38" rx="19" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<text x="1400" y="52" class="footer" text-anchor="middle">通用项目管理 · 人机协同 · 闭环运营</text>
+<text x="58" y="119" class="section" text-anchor="start">角色视角</text>
+<text x="145" y="119" class="card-sub" text-anchor="start">从经营决策到一线执行，同一套项目事实、不同层级的管理视图</text>
+<rect x="58" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="58" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="76" y="158" class="role-title" text-anchor="start">总经理 / 经营班子</text>
+<text x="76" y="181" class="role-view" text-anchor="start">战略、组合、价值、风险</text>
+<text x="76" y="211" class="role-ai" text-anchor="start">AI · 经营驾驶舱 / 决策建议</text>
+<rect x="276" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="276" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="294" y="158" class="role-title" text-anchor="start">PMO 总监</text>
+<text x="294" y="181" class="role-view" text-anchor="start">治理、收益、资源、跨项目</text>
+<text x="294" y="211" class="role-ai" text-anchor="start">AI · 组合诊断 / 优化模拟</text>
+<rect x="494" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="494" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="512" y="158" class="role-title" text-anchor="start">PMO</text>
+<text x="512" y="181" class="role-view" text-anchor="start">健康度、计划、成本、质量</text>
+<text x="512" y="211" class="role-ai" text-anchor="start">AI · 自动报告 / 异常预警</text>
+<rect x="712" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="712" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="730" y="158" class="role-title" text-anchor="start">项目经理</text>
+<text x="730" y="181" class="role-view" text-anchor="start">范围、进度、团队、风险</text>
+<text x="730" y="211" class="role-ai" text-anchor="start">AI · 计划生成 / 任务拆解</text>
+<rect x="930" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="930" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="948" y="158" class="role-title" text-anchor="start">职能 / 资源负责人</text>
+<text x="948" y="181" class="role-view" text-anchor="start">产能、技能、负荷、成本</text>
+<text x="948" y="211" class="role-ai" text-anchor="start">AI · 排程优化 / 容量预测</text>
+<rect x="1148" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="1148" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="1166" y="158" class="role-title" text-anchor="start">一线执行</text>
+<text x="1166" y="181" class="role-view" text-anchor="start">任务、协作、阻塞、交付</text>
+<text x="1166" y="211" class="role-ai" text-anchor="start">AI · 工作助手 / 自动跟进</text>
+<rect x="1366" y="132" width="202" height="102" rx="12" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<rect x="1366" y="132" width="5" height="102" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="1384" y="158" class="role-title" text-anchor="start">外部协同方</text>
+<text x="1384" y="181" class="role-view" text-anchor="start">供应商、客户、依赖、验收</text>
+<text x="1384" y="211" class="role-ai" text-anchor="start">AI · 协同摘要 / 跟踪提醒</text>
+<text x="58" y="263" class="section" text-anchor="start">管理闭环</text>
+<text x="145" y="263" class="card-sub" text-anchor="start">目标、项目、计划、交付、收益和复盘形成持续反馈</text>
+<rect x="190" y="276" width="194" height="72" rx="11" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<rect x="204" y="289" width="34" height="22" rx="11" fill="#dcefe7" stroke="#dcefe7" stroke-width="0"/>
+<text x="221" y="305" class="role-ai" text-anchor="middle">01</text>
+<text x="248" y="305" class="loop-title" text-anchor="start">战略目标</text>
+<text x="248" y="328" class="loop-sub" text-anchor="start">方向 / OKR / 价值</text>
+<path d="M 388 312 L 414 312" stroke="#83a097" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="420" y="276" width="194" height="72" rx="11" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<rect x="434" y="289" width="34" height="22" rx="11" fill="#dcefe7" stroke="#dcefe7" stroke-width="0"/>
+<text x="451" y="305" class="role-ai" text-anchor="middle">02</text>
+<text x="478" y="305" class="loop-title" text-anchor="start">项目组合</text>
+<text x="478" y="328" class="loop-sub" text-anchor="start">选择 / 优先级 / 投资</text>
+<path d="M 618 312 L 644 312" stroke="#83a097" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="650" y="276" width="194" height="72" rx="11" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<rect x="664" y="289" width="34" height="22" rx="11" fill="#dcefe7" stroke="#dcefe7" stroke-width="0"/>
+<text x="681" y="305" class="role-ai" text-anchor="middle">03</text>
+<text x="708" y="305" class="loop-title" text-anchor="start">立项计划</text>
+<text x="708" y="328" class="loop-sub" text-anchor="start">范围 / 进度 / 资源 / 预算</text>
+<path d="M 848 312 L 874 312" stroke="#83a097" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="880" y="276" width="194" height="72" rx="11" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<rect x="894" y="289" width="34" height="22" rx="11" fill="#dcefe7" stroke="#dcefe7" stroke-width="0"/>
+<text x="911" y="305" class="role-ai" text-anchor="middle">04</text>
+<text x="938" y="305" class="loop-title" text-anchor="start">执行交付</text>
+<text x="938" y="328" class="loop-sub" text-anchor="start">任务 / 协作 / 质量 / 风险</text>
+<path d="M 1078 312 L 1104 312" stroke="#83a097" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1110" y="276" width="194" height="72" rx="11" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<rect x="1124" y="289" width="34" height="22" rx="11" fill="#dcefe7" stroke="#dcefe7" stroke-width="0"/>
+<text x="1141" y="305" class="role-ai" text-anchor="middle">05</text>
+<text x="1168" y="305" class="loop-title" text-anchor="start">验收发布</text>
+<text x="1168" y="328" class="loop-sub" text-anchor="start">交付物 / 上线 / 收益</text>
+<path d="M 1308 312 L 1334 312" stroke="#83a097" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="1340" y="276" width="194" height="72" rx="11" fill="#24483f" stroke="#41675d" stroke-width="1"/>
+<rect x="1354" y="289" width="34" height="22" rx="11" fill="#dcefe7" stroke="#dcefe7" stroke-width="0"/>
+<text x="1371" y="305" class="role-ai" text-anchor="middle">06</text>
+<text x="1398" y="305" class="loop-title" text-anchor="start">复盘优化</text>
+<text x="1398" y="328" class="loop-sub" text-anchor="start">绩效 / 经验 / 再规划</text>
+<rect x="58" y="372" width="1024" height="254" rx="14" fill="#eaf1ef" stroke="#d3dfdb" stroke-width="1"/>
+<text x="80" y="397" class="section-num" text-anchor="start">01</text>
+<text x="80" y="420" class="section" text-anchor="start">项目管理应用层</text>
+<text x="80" y="443" class="card-sub" text-anchor="start">覆盖项目全生命周期</text>
+<rect x="228" y="390" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="228" y="390" width="5" height="58" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="246" y="414" class="card-title" text-anchor="start">战略与目标管理</text>
+<text x="246" y="434" class="card-sub" text-anchor="start">目标 / OKR / 战略举措 / 价值</text>
+<rect x="504" y="390" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="504" y="390" width="5" height="58" rx="3" fill="#3c7d8c" stroke="#3c7d8c" stroke-width="0"/>
+<text x="522" y="414" class="card-title" text-anchor="start">项目组合管理</text>
+<text x="522" y="434" class="card-sub" text-anchor="start">项目池 / 投资 / 优先级 / 组合平衡</text>
+<rect x="780" y="390" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="780" y="390" width="5" height="58" rx="3" fill="#d4932e" stroke="#d4932e" stroke-width="0"/>
+<text x="798" y="414" class="card-title" text-anchor="start">项目治理与 PMO</text>
+<text x="798" y="434" class="card-sub" text-anchor="start">立项 / 阶段门 / 评审 / 制度 / 合规</text>
+<rect x="228" y="462" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="228" y="462" width="5" height="58" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="246" y="486" class="card-title" text-anchor="start">计划与进度管理</text>
+<text x="246" y="506" class="card-sub" text-anchor="start">WBS / 甘特 / 依赖 / 基线 / 关键路径</text>
+<rect x="504" y="462" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="504" y="462" width="5" height="58" rx="3" fill="#3c7d8c" stroke="#3c7d8c" stroke-width="0"/>
+<text x="522" y="486" class="card-title" text-anchor="start">资源与财务管理</text>
+<text x="522" y="506" class="card-sub" text-anchor="start">产能 / 技能 / 分配 / 工时 / 成本</text>
+<rect x="780" y="462" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="780" y="462" width="5" height="58" rx="3" fill="#d4932e" stroke="#d4932e" stroke-width="0"/>
+<text x="798" y="486" class="card-title" text-anchor="start">需求与交付管理</text>
+<text x="798" y="506" class="card-sub" text-anchor="start">需求 / 迭代 / 任务 / 协作 / 工作流</text>
+<rect x="228" y="534" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="228" y="534" width="5" height="58" rx="3" fill="#178262" stroke="#178262" stroke-width="0"/>
+<text x="246" y="558" class="card-title" text-anchor="start">质量、风险与变更</text>
+<text x="246" y="578" class="card-sub" text-anchor="start">测试 / 缺陷 / 风险 / 问题 / 变更</text>
+<rect x="504" y="534" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="504" y="534" width="5" height="58" rx="3" fill="#3c7d8c" stroke="#3c7d8c" stroke-width="0"/>
+<text x="522" y="558" class="card-title" text-anchor="start">发布、验收与收益</text>
+<text x="522" y="578" class="card-sub" text-anchor="start">交付物 / 发布 / 验收 / 收益跟踪</text>
+<rect x="780" y="534" width="258" height="58" rx="10" fill="#ffffff" stroke="#d8e2de" stroke-width="0"/>
+<rect x="780" y="534" width="5" height="58" rx="3" fill="#d4932e" stroke="#d4932e" stroke-width="0"/>
+<text x="798" y="558" class="card-title" text-anchor="start">知识与协同管理</text>
+<text x="798" y="578" class="card-sub" text-anchor="start">会议 / 决策 / 文档 / 模板 / 经验</text>
+<rect x="1102" y="372" width="440" height="254" rx="14" fill="#24483f" stroke="#24483f" stroke-width="0"/>
+<text x="1126" y="397" class="section-num" text-anchor="start">02</text>
+<text x="1126" y="420" class="section-light" text-anchor="start">AI 项目管理实践层</text>
+<text x="1126" y="443" class="card-sub" text-anchor="start">AI 参与规划、预测、执行、分析与治理</text>
+<rect x="1126" y="458" width="184" height="44" rx="9" fill="#31564d" stroke="#426b61" stroke-width="0"/>
+<text x="1138" y="477" class="ai-title" text-anchor="start">生成式助手</text>
+<text x="1138" y="493" class="ai-sub" text-anchor="start">计划、WBS、报告、会议纪要、文档</text>
+<rect x="1324" y="458" width="184" height="44" rx="9" fill="#31564d" stroke="#426b61" stroke-width="0"/>
+<text x="1336" y="477" class="ai-title" text-anchor="start">预测与预警</text>
+<text x="1336" y="493" class="ai-sub" text-anchor="start">工期、成本、资源、风险、质量异常</text>
+<rect x="1126" y="510" width="184" height="44" rx="9" fill="#31564d" stroke="#426b61" stroke-width="0"/>
+<text x="1138" y="529" class="ai-title" text-anchor="start">优化与模拟</text>
+<text x="1138" y="545" class="ai-sub" text-anchor="start">资源排程、关键路径、What-if、优先级</text>
+<rect x="1324" y="510" width="184" height="44" rx="9" fill="#31564d" stroke="#426b61" stroke-width="0"/>
+<text x="1336" y="529" class="ai-title" text-anchor="start">知识与流程 Copilot</text>
+<text x="1336" y="545" class="ai-sub" text-anchor="start">制度检索、经验复用、流程引导</text>
+<rect x="1126" y="562" width="184" height="44" rx="9" fill="#31564d" stroke="#426b61" stroke-width="0"/>
+<text x="1138" y="581" class="ai-title" text-anchor="start">智能体自动化</text>
+<text x="1138" y="597" class="ai-sub" text-anchor="start">收集数据、分派任务、跟进、提醒</text>
+<rect x="1324" y="562" width="184" height="44" rx="9" fill="#31564d" stroke="#426b61" stroke-width="0"/>
+<text x="1336" y="581" class="ai-title" text-anchor="start">人机治理护栏</text>
+<text x="1336" y="597" class="ai-sub" text-anchor="start">权限、审批、可解释、可追溯、审计</text>
+<rect x="58" y="646" width="1024" height="128" rx="14" fill="#ffffff" stroke="#d8e2de" stroke-width="1" filter="url(#shadow)"/>
+<text x="80" y="671" class="section-num" text-anchor="start">03</text>
+<text x="80" y="694" class="section" text-anchor="start">统一数据与指标层</text>
+<rect x="228" y="666" width="128" height="88" rx="9" fill="#eef4f2" stroke="#dfe8e4" stroke-width="0"/>
+<text x="239" y="690" class="data-title" text-anchor="start">统一主数据</text>
+<text x="239" y="710" class="data-sub" text-anchor="start">战略 / 项目 / 阶段</text>
+<text x="239" y="725" class="data-sub" text-anchor="start">需求 / 任务 / 交付物</text>
+<text x="239" y="747" class="role-ai" text-anchor="start">统一事实来源</text>
+<rect x="364" y="666" width="128" height="88" rx="9" fill="#eef4f2" stroke="#dfe8e4" stroke-width="0"/>
+<text x="375" y="690" class="data-title" text-anchor="start">组织与资源</text>
+<text x="375" y="710" class="data-sub" text-anchor="start">人员 / 角色 / 技能</text>
+<text x="375" y="725" class="data-sub" text-anchor="start">团队 / 供应商 / 工时</text>
+<text x="375" y="747" class="role-ai" text-anchor="start">统一事实来源</text>
+<rect x="500" y="666" width="128" height="88" rx="9" fill="#eef4f2" stroke="#dfe8e4" stroke-width="0"/>
+<text x="511" y="690" class="data-title" text-anchor="start">计划与财务</text>
+<text x="511" y="710" class="data-sub" text-anchor="start">日期 / 里程碑 / 预算</text>
+<text x="511" y="725" class="data-sub" text-anchor="start">成本 / 工时 / 费用</text>
+<text x="511" y="747" class="role-ai" text-anchor="start">统一事实来源</text>
+<rect x="636" y="666" width="128" height="88" rx="9" fill="#eef4f2" stroke="#dfe8e4" stroke-width="0"/>
+<text x="647" y="690" class="data-title" text-anchor="start">质量与风险</text>
+<text x="647" y="710" class="data-sub" text-anchor="start">缺陷 / 风险 / 问题</text>
+<text x="647" y="725" class="data-sub" text-anchor="start">变更 / 决策 / 审计</text>
+<text x="647" y="747" class="role-ai" text-anchor="start">统一事实来源</text>
+<rect x="772" y="666" width="128" height="88" rx="9" fill="#eef4f2" stroke="#dfe8e4" stroke-width="0"/>
+<text x="783" y="690" class="data-title" text-anchor="start">统一指标口径</text>
+<text x="783" y="710" class="data-sub" text-anchor="start">价值 / 进度 / 交付</text>
+<text x="783" y="725" class="data-sub" text-anchor="start">资源 / 成本 / 质量</text>
+<text x="783" y="747" class="role-ai" text-anchor="start">统一事实来源</text>
+<rect x="908" y="666" width="128" height="88" rx="9" fill="#eef4f2" stroke="#dfe8e4" stroke-width="0"/>
+<text x="919" y="690" class="data-title" text-anchor="start">数据质量与血缘</text>
+<text x="919" y="710" class="data-sub" text-anchor="start">完整性 / 一致性</text>
+<text x="919" y="725" class="data-sub" text-anchor="start">时效 / 可追溯</text>
+<text x="919" y="747" class="role-ai" text-anchor="start">统一事实来源</text>
+<rect x="1102" y="646" width="440" height="128" rx="14" fill="#17332d" stroke="#17332d" stroke-width="0"/>
+<text x="1126" y="671" class="section-num" text-anchor="start">04</text>
+<text x="1126" y="689" class="section-light-sm" text-anchor="start">平台、集成与治理底座</text>
+<text x="1126" y="722" class="ai-title" text-anchor="start">协同与项目</text>
+<text x="1228" y="722" class="ai-sub" text-anchor="start">飞书项目 / Meegle / Jira / OA</text>
+<text x="1126" y="745" class="ai-title" text-anchor="start">研发与交付</text>
+<text x="1228" y="745" class="ai-sub" text-anchor="start">Git / CI/CD / 测试 / 发布 / DevOps</text>
+<text x="1126" y="768" class="ai-title" text-anchor="start">经营与平台</text>
+<text x="1228" y="768" class="ai-sub" text-anchor="start">ERP / HR / 财务 / IAM / API / 模型 / 审计</text>
+<path d="M 800 348 L 800 368" stroke="#789087" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M 800 626 L 800 642" stroke="#789087" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M 1320 626 L 1320 642" stroke="#789087" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="58" y="794" width="1484" height="68" rx="12" fill="#e7efec" stroke="#d2dfda" stroke-width="1"/>
+<text x="80" y="822" class="section" text-anchor="start">贯穿机制</text>
+<text x="176" y="822" class="card-title" text-anchor="start">目标与价值管理</text>
+<text x="360" y="822" class="card-title" text-anchor="start">项目治理与阶段门</text>
+<text x="570" y="822" class="card-title" text-anchor="start">计划基线与变更控制</text>
+<text x="815" y="822" class="card-title" text-anchor="start">风险、问题与决策升级</text>
+<text x="1080" y="822" class="card-title" text-anchor="start">绩效、收益与复盘</text>
+<text x="1340" y="822" class="card-title" text-anchor="start">AI 人机协同治理</text>
+<text x="80" y="846" class="card-sub" text-anchor="start">所有管理动作围绕统一目标、统一事实、统一指标执行，AI 结果必须可解释、可审批、可追溯。</text>
+</svg>
