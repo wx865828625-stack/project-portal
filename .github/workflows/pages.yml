@@ -32,7 +32,7 @@ jobs:
           node --test tests/*.test.mjs
           mkdir -p _site/assets
           cp index.html .nojekyll _site/
-          cp assets/flowplan-preview.png assets/dashboard-preview.png assets/cockpit-story-preview.png _site/assets/
+          cp assets/flowplan-preview.png assets/dashboard-preview.png assets/cockpit-story-preview.png assets/project-management-ai-architecture.png _site/assets/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

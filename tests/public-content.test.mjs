@@ -16,18 +16,24 @@ test('one administrator entry uses GitHub login for the private repository', () 
   assert.match(html, /<header\b[\s\S]*>管理员登录<\/a>[\s\S]*?<\/header>/);
 });
 
-test('visitors see a locked description with no architecture image or file links', () => {
+test('visitors see the architecture preview without a source-file login entry', () => {
   const architecture = html.match(/<section class="architecture-feature">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(architecture);
-  assert.match(architecture, /架构图仅管理员可见/);
-  assert.doesNotMatch(architecture, /<img\b|<a\b|data:|base64,/i);
-  assert.doesNotMatch(html, /(?:src|href)=["'][^"']*project-management-ai-architecture/i);
+  assert.match(architecture, /<img\b[^>]*src="\.\/assets\/project-management-ai-architecture\.png"/);
+  assert.match(architecture, /可编辑源文件请通过右上角“管理员登录”访问/);
+  assert.doesNotMatch(architecture, /architecture-locked|仅管理员可见|<a\b|data:|base64,/i);
+  assert.doesNotMatch(html, /(?:src|href)=["'][^"']*(?:project-management-ai-architecture\.svg|build_generic_pm_ai_architecture\.py)/i);
   assert.doesNotMatch(html, /登录查看源文件|源文件登录|查看架构图 ↗/);
 });
 
-test('private architecture assets are absent from the current public files', () => {
-  for (const file of ['project-management-ai-architecture.png', 'project-management-ai-architecture.svg']) {
-    assert.equal(existsSync(new URL(`assets/${file}`, root)), false, `${file} must stay in the private repository`);
+test('the architecture preview is public while editable source files remain private', () => {
+  const preview = new URL('assets/project-management-ai-architecture.png', root);
+  assert.ok(existsSync(preview), 'the public architecture preview must be present');
+  assert.deepEqual([...readFileSync(preview).subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+  for (const file of ['project-management-ai-architecture.svg', 'build_generic_pm_ai_architecture.py']) {
+    for (const directory of ['', 'assets/']) {
+      assert.equal(existsSync(new URL(`${directory}${file}`, root)), false, `${file} must stay in the private repository`);
+    }
   }
 });
 
