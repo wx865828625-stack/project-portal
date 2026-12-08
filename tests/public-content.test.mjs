@@ -20,10 +20,12 @@ test('visitors see the architecture preview without a source-file login entry', 
   const architecture = html.match(/<section class="architecture-feature">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(architecture);
   assert.match(architecture, /<img\b[^>]*src="\.\/assets\/project-management-ai-architecture\.png"/);
+  assert.match(architecture, /<a\b[^>]*href="\.\/assets\/project-management-ai-architecture\.png"[^>]*target="_blank"[^>]*>查看架构图 ↗<\/a>/);
+  assert.equal((architecture.match(/<a\b/g) || []).length, 1);
   assert.match(architecture, /可编辑源文件请通过右上角“管理员登录”访问/);
-  assert.doesNotMatch(architecture, /architecture-locked|仅管理员可见|<a\b|data:|base64,/i);
+  assert.doesNotMatch(architecture, /architecture-locked|仅管理员可见|data:|base64,/i);
   assert.doesNotMatch(html, /(?:src|href)=["'][^"']*(?:project-management-ai-architecture\.svg|build_generic_pm_ai_architecture\.py)/i);
-  assert.doesNotMatch(html, /登录查看源文件|源文件登录|查看架构图 ↗/);
+  assert.doesNotMatch(html, /登录查看源文件|源文件登录/);
 });
 
 test('the architecture preview is public while editable source files remain private', () => {
