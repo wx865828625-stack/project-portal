@@ -53,24 +53,25 @@
     .action.primary:hover { background:var(--blue); }
     footer { border-top:1px solid var(--line); padding:22px 0 28px; color:#8b96a5; font-size:11px; display:flex; justify-content:space-between; }
     .architecture-feature { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr); overflow:hidden; margin:26px 0 36px; border-radius:14px; background:var(--navy); color:#fff; }
-    .architecture-image { min-height:310px; background:#e8eeec; }
-    .architecture-image img { width:100%; height:100%; display:block; object-fit:cover; object-position:center; }
+    .architecture-locked { min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; padding:32px; text-align:center; color:var(--navy); background:linear-gradient(135deg,#edf3f7,#e3ede8); }
+    .architecture-locked svg { width:46px; height:46px; color:#537269; }
+    .architecture-locked strong { font-size:18px; }
+    .architecture-locked span { color:var(--muted); font-size:13px; }
     .architecture-content { padding:30px; display:flex; flex-direction:column; justify-content:center; }
     .section-label { color:#7ee2bd; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
     .architecture-content h2 { font-size:28px; line-height:1.18; letter-spacing:-.04em; margin:11px 0 14px; }
     .architecture-content p { color:#c8d6d1; font-size:13px; line-height:1.75; margin:0; }
     .architecture-tags { display:flex; flex-wrap:wrap; gap:7px; margin:19px 0 22px; }
     .architecture-tags span { color:#dce9e5; border:1px solid #46665e; border-radius:5px; padding:4px 8px; font-size:10px; }
-    .architecture-actions { display:flex; gap:8px; flex-wrap:wrap; }
-    .action.secondary { color:#fff; border:1px solid #537269; }
-    @media (max-width:980px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .architecture-feature { grid-template-columns:1fr; } .architecture-image { min-height:280px; } }
+    .architecture-note { color:#c8d6d1; font-size:12px; line-height:1.75; }
+    @media (max-width:980px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .architecture-feature { grid-template-columns:1fr; } .architecture-locked { min-height:220px; } }
     @media (max-width:760px) { .shell { padding:0 18px; } .topbar { height:64px; } .hero { padding:52px 0 36px; display:block; } .hero-panel { margin-top:34px; } .grid { grid-template-columns:1fr; } .toolbar { align-items:flex-start; flex-direction:column; } footer { display:block; line-height:1.8; } }
   </style>
 </head>
 <body>
   <header class="shell topbar">
     <a class="brand" href="./"><span class="brand-mark">P</span><span>Project Space</span></a>
-    <a class="top-action" href="https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fwx865828625-stack%2Fproject-management-architecture-source" target="_blank" rel="noreferrer">源文件登录</a>
+    <a class="top-action" href="https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fwx865828625-stack%2Fproject-management-architecture-source" target="_blank" rel="noreferrer" title="使用管理员 GitHub 账号查看架构图和源文件">管理员登录</a>
   </header>
   <main class="shell">
     <section class="hero">
@@ -83,16 +84,17 @@
       <aside class="hero-panel"><strong>公开演示，直接体验</strong><p>三个项目都可以直接打开使用，无需登录即可体验。</p></aside>
     </section>
     <section class="architecture-feature">
-      <div class="architecture-image"><img src="./assets/project-management-ai-architecture.png" alt="AI 驱动的项目管理体系总体架构"></div>
+      <div class="architecture-locked">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="21" width="28" height="22" rx="5"/><path d="M16 21v-8a8 8 0 0 1 16 0v8"/><circle cx="24" cy="31" r="2"/><path d="M24 33v4"/></svg>
+        <strong>架构图仅管理员可见</strong>
+        <span>完整图片与可编辑源文件</span>
+      </div>
       <div class="architecture-content">
         <span class="section-label">体系与方法</span>
         <h2>AI 驱动的项目管理体系总体架构</h2>
         <p>从总经理、PMO 总监、PMO、项目经理到一线执行，覆盖战略组合、计划资源、交付质量、收益复盘和 AI 项目管理实践。</p>
         <div class="architecture-tags"><span>通用项目管理</span><span>人机协同</span><span>闭环运营</span></div>
-        <div class="architecture-actions">
-          <a class="action primary" href="./assets/project-management-ai-architecture.svg" target="_blank" rel="noreferrer">查看架构图 ↗</a>
-          <a class="action secondary" href="https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fwx865828625-stack%2Fproject-management-architecture-source" target="_blank" rel="noreferrer">登录查看源文件 ↗</a>
-        </div>
+        <div class="architecture-note">请通过右上角“管理员登录”查看。</div>
       </div>
     </section>
     <div class="toolbar"><h2>项目管理实践</h2></div>
