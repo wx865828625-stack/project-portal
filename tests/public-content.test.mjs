@@ -4,16 +4,21 @@ import test from 'node:test';
 
 const root = new URL('../', import.meta.url);
 const html = readFileSync(new URL('index.html', root), 'utf8');
-const privateRepository = 'https://github.com/wx865828625-stack/project-management-architecture-source';
+const privateRepository = 'https://github.com/wx865828625-stack/project-portal-admin';
 const loginLinks = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)]
   .filter(([, href]) => href.startsWith('https://github.com/login?'));
 
-test('one administrator entry uses GitHub login for the private repository', () => {
+test('one administrator entry uses GitHub login for the private admin workspace', () => {
   assert.equal(loginLinks.length, 1);
   const [, href, label] = loginLinks[0];
   assert.equal(label, '管理员登录');
   assert.equal(new URL(href).searchParams.get('return_to'), privateRepository);
   assert.match(html, /<header\b[\s\S]*>管理员登录<\/a>[\s\S]*?<\/header>/);
+});
+
+test('private dashboards are not included on the public homepage', () => {
+  assert.doesNotMatch(html, /NEXUS|项目监控中心|role-monitoring-system|localhost:4173/i);
+  assert.equal((html.match(/project-portal-admin/g) || []).length, 1);
 });
 
 test('visitors see the architecture preview without a source-file login entry', () => {
