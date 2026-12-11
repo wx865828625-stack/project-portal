@@ -49,3 +49,13 @@ test('all three public tools and their previews remain available', () => {
   assert.equal(publicImages.length, 3);
   for (const path of publicImages) assert.ok(existsSync(new URL(path, root)), `${path} must be present`);
 });
+
+test('the Feishu lightweight-practice entry and downloadable card are public', () => {
+  const practices = readFileSync(new URL('feishu-practices.html', root), 'utf8');
+  assert.match(html, /href="\.\/feishu-practices\.html"/);
+  assert.match(practices, /座舱需求每日监控卡片/);
+  assert.match(practices, /href="\.\/assets\/feishu-requirement-card\.json" download/);
+  for (const path of ['assets/feishu-requirement-card-preview.png', 'assets/feishu-requirement-card.json']) {
+    assert.ok(existsSync(new URL(path, root)), `${path} must be present`);
+  }
+});

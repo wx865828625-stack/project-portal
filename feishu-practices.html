@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="飞书轻实践汇总，收集无需独立网页、可直接在飞书内使用的小工具和卡片。">
+  <title>飞书轻实践 · Project Space</title>
+  <style>
+    :root { --ink:#18212f; --muted:#687487; --line:#e4e9ef; --paper:#fbfcfe; --blue:#246bfe; --navy:#14253d; --mint:#159a76; --soft:#eef3f8; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+    .shell { width:min(1160px,calc(100% - 40px)); margin:0 auto; }
+    .topbar { min-height:74px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
+    .brand { display:flex; align-items:center; gap:11px; font-size:14px; font-weight:800; text-decoration:none; color:inherit; }
+    .brand-mark { width:30px; height:30px; display:grid; place-items:center; border-radius:9px; background:var(--navy); color:#fff; font-size:14px; }
+    .back { color:var(--navy); text-decoration:none; background:var(--soft); border:1px solid #dce5ee; border-radius:7px; padding:8px 12px; font-size:11px; font-weight:800; }
+    .hero { padding:70px 0 46px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr); gap:46px; align-items:end; }
+    .eyebrow { color:var(--blue); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin:0 0 15px; }
+    h1 { margin:0; font-size:clamp(42px,6vw,68px); line-height:1.02; letter-spacing:-.065em; }
+    .lead { max-width:720px; margin:20px 0 0; color:var(--muted); font-size:17px; }
+    .hero-note { padding:10px 0 8px 22px; border-left:3px solid var(--blue); }
+    .hero-note strong { display:block; font-size:14px; margin-bottom:8px; }
+    .hero-note p { margin:0; color:var(--muted); font-size:12px; }
+    .practice-list { display:grid; gap:18px; padding-bottom:80px; }
+    .practice { display:grid; grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr); overflow:hidden; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 16px 42px rgba(24,50,85,.08); }
+    .practice-visual { min-height:330px; display:flex; align-items:center; justify-content:center; padding:24px; background:#eaf0f5; }
+    .practice-visual img { width:100%; max-width:430px; height:auto; border-radius:9px; box-shadow:0 12px 30px rgba(36,52,72,.14); }
+    .practice-body { padding:30px; display:flex; flex-direction:column; justify-content:center; }
+    .tag { display:inline-flex; width:fit-content; padding:5px 8px; border-radius:999px; background:#e7f8f1; color:#148461; font-size:10px; font-weight:800; }
+    .practice h2 { margin:13px 0 9px; font-size:27px; line-height:1.18; letter-spacing:-.04em; }
+    .practice p { margin:0; color:var(--muted); font-size:13px; }
+    .facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:22px 0; }
+    .fact { padding:12px; border:1px solid var(--line); border-radius:9px; background:#f8fafc; }
+    .fact strong { display:block; font-size:16px; }
+    .fact span { display:block; margin-top:3px; color:var(--muted); font-size:10px; }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; }
+    .action { display:inline-flex; align-items:center; text-decoration:none; border-radius:7px; padding:9px 12px; font-size:11px; font-weight:800; }
+    .action.primary { background:var(--navy); color:#fff; }
+    .action.secondary { border:1px solid var(--line); color:var(--navy); background:#fff; }
+    .howto { margin-top:30px; padding:20px 22px; border-radius:13px; background:var(--navy); color:#fff; }
+    .howto h3 { margin:0 0 9px; font-size:18px; }
+    .howto p { margin:0; color:#c8d6e5; font-size:12px; }
+    .howto code { color:#fff; background:rgba(255,255,255,.1); border-radius:4px; padding:2px 5px; }
+    footer { padding:22px 0 30px; border-top:1px solid var(--line); color:#8b96a5; font-size:11px; }
+    @media (max-width:850px) { .hero,.practice { grid-template-columns:1fr; } .hero { gap:28px; } .practice-visual { min-height:0; } }
+    @media (max-width:620px) { .shell { width:min(100% - 28px,1160px); } .hero { padding:52px 0 34px; } .practice-body { padding:22px; } .facts { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="./"><span class="brand-mark">P</span><span>Project Space</span></a>
+    <a class="back" href="./">返回项目入口</a>
+  </header>
+  <main>
+    <section class="shell hero">
+      <div>
+        <p class="eyebrow">Feishu Lightweight Practices</p>
+        <h1>飞书轻实践</h1>
+        <p class="lead">汇总不需要独立网页、可以直接在飞书里使用的小卡片、小工具和自动化实践。每个实践保留预览、使用场景和可下载文件。</p>
+      </div>
+      <aside class="hero-note"><strong>收录原则</strong><p>轻量、可复制、能直接落到飞书工作流；不把所有实践都扩成完整产品页面。</p></aside>
+    </section>
+
+    <section class="shell practice-list">
+      <article class="practice">
+        <div class="practice-visual"><img src="./assets/feishu-requirement-card-preview.png" alt="座舱需求每日监控飞书卡片预览"></div>
+        <div class="practice-body">
+          <span class="tag">Interactive Card</span>
+          <h2>座舱需求每日监控卡片</h2>
+          <p>面向群聊每日同步需求状态：顶部串联当前版本截止节点，下面汇总需求总量、迭代完成情况和红灯需求。卡片保持短小，适合直接发到飞书群。</p>
+          <div class="facts">
+            <div class="fact"><strong>31</strong><span>监控需求</span></div>
+            <div class="fact"><strong>3</strong><span>红灯需求</span></div>
+            <div class="fact"><strong>20</strong><span>网页明细每页</span></div>
+          </div>
+          <div class="actions">
+            <a class="action primary" href="./assets/feishu-requirement-card.json" download>下载卡片 JSON</a>
+            <a class="action secondary" href="./assets/feishu-requirement-card-preview.png" target="_blank" rel="noreferrer">查看大图 ↗</a>
+          </div>
+          <div class="howto">
+            <h3>怎么用</h3>
+            <p>下载 JSON 后，通过飞书机器人或群机器人发送 <code>msg_type=interactive</code> 消息；需要更新日期和数据时，只替换卡片中的文本字段即可。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer><div class="shell">Project Space · 飞书轻实践</div></footer>
+</body>
+</html>
