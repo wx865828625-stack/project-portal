@@ -16,8 +16,21 @@ test('one administrator entry uses GitHub login for the private admin workspace'
   assert.match(html, /<header\b[\s\S]*>管理员登录<\/a>[\s\S]*?<\/header>/);
 });
 
-test('private dashboards are not included on the public homepage', () => {
-  assert.doesNotMatch(html, /NEXUS|项目监控中心|role-monitoring-system|localhost:4173/i);
+test('development projects are listed as text and status only', () => {
+  const section = html.match(/<section\b[^>]*id="development"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section);
+  assert.match(section, /<h2 id="development-title">开发中<\/h2>/);
+  const expected = ['NEXUS · 项目监控中心', 'AI 项目管理体系设计', '座舱 AI 资源看板 · 内部版', 'AI 项目管理架构源文件', '未命名项目'];
+  const list = section.match(/<ul class="development-list">([\s\S]*?)<\/ul>/)?.[1];
+  assert.ok(list);
+  const items = [...list.matchAll(/<li class="development-item"><h3>([^<]+)<\/h3><span class="badge badge-development">开发中<\/span><\/li>/g)];
+  assert.deepEqual(items.map(([, title]) => title), expected);
+  assert.equal(list.replace(/<li class="development-item"><h3>[^<]+<\/h3><span class="badge badge-development">开发中<\/span><\/li>/g, '').trim(), '');
+  assert.doesNotMatch(section, /<(?:a|button|input|img|script|form|iframe)\b|\b(?:href|src|onclick|tabindex|data-[\w-]+)\s*=/i);
+});
+
+test('the public homepage contains no private project URLs or code', () => {
+  assert.doesNotMatch(html, /role-monitoring-system|localhost:4173|codespaces\.new|app\.github\.dev|raw\.githubusercontent\.com|ai-pmos-design|ai-resource-dashboard(?!-demo)|project-management-architecture-source|github\.com\/wx865828625-stack[/%][^"\s]+/i);
   assert.equal((html.match(/project-portal-admin/g) || []).length, 1);
 });
 

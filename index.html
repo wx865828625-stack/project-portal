@@ -63,6 +63,14 @@
     .architecture-tags span { color:#dce9e5; border:1px solid #46665e; border-radius:5px; padding:4px 8px; font-size:10px; }
     .architecture-actions { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
     .architecture-note { color:#c8d6d1; font-size:12px; line-height:1.75; }
+    .development { margin:0 0 42px; padding:24px; border:1px solid var(--line); border-radius:14px; background:#f6f8fb; }
+    .development-head { margin:0 0 18px; }
+    .development-head h2 { margin:0 0 6px; font-size:22px; line-height:1.25; letter-spacing:-.03em; }
+    .development-head p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .development-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:10px; list-style:none; padding:0; margin:0; }
+    .development-item { min-width:0; display:flex; justify-content:space-between; align-items:center; gap:12px; border:1px solid var(--line); border-radius:9px; background:#fff; padding:14px; }
+    .development-item h3 { margin:0; font-size:14px; font-weight:700; line-height:1.45; overflow-wrap:anywhere; }
+    .badge-development { background:#fff1d8; color:#82500e; }
     .feishu-practices { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:24px; align-items:center; margin:0 0 74px; padding:24px; border:1px solid var(--line); border-radius:14px; background:#fff; }
     .practice-entry-kicker { color:var(--mint); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
     .feishu-practices h2 { margin:8px 0 10px; font-size:25px; line-height:1.18; letter-spacing:-.045em; }
@@ -116,6 +124,20 @@
         <div class="card-visual visual-story"><div class="visual-label"><span class="kind">Live analytics</span><strong>Story Analytics</strong></div></div>
         <div class="card-body"><div class="card-title"><h3>座舱开发任务分析</h3><span class="badge badge-live">在线体验</span></div><p class="desc">围绕交付状态、效能、范围负荷和数据质量的交互式看板，支持迭代筛选、指标公式和周报生成。</p><div class="tags"><span class="tag">需求分析</span><span class="tag">流指标</span><span class="tag">周报</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/cockpit-story-analysis-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
       </article>
+    </section>
+
+    <section class="development" id="development" aria-labelledby="development-title">
+      <header class="development-head">
+        <h2 id="development-title">开发中</h2>
+        <p>仅展示项目名称与状态。项目入口在登录后的管理员专区。</p>
+      </header>
+      <ul class="development-list">
+        <li class="development-item"><h3>NEXUS · 项目监控中心</h3><span class="badge badge-development">开发中</span></li>
+        <li class="development-item"><h3>AI 项目管理体系设计</h3><span class="badge badge-development">开发中</span></li>
+        <li class="development-item"><h3>座舱 AI 资源看板 · 内部版</h3><span class="badge badge-development">开发中</span></li>
+        <li class="development-item"><h3>AI 项目管理架构源文件</h3><span class="badge badge-development">开发中</span></li>
+        <li class="development-item"><h3>未命名项目</h3><span class="badge badge-development">开发中</span></li>
+      </ul>
     </section>
 
     <section class="feishu-practices">
