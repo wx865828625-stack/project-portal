@@ -20,13 +20,17 @@ test('development projects are listed as text and status only', () => {
   const section = html.match(/<section\b[^>]*id="development"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section);
   assert.match(section, /<h2 id="development-title">开发中<\/h2>/);
-  const expected = ['NEXUS · 项目监控中心', 'AI 项目管理体系设计', '座舱 AI 资源看板 · 内部版', 'AI 项目管理架构源文件', '未命名项目'];
+  const expected = ['NEXUS · 项目监控中心', 'AI 项目管理体系设计'];
   const list = section.match(/<ul class="development-list">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(list);
   const items = [...list.matchAll(/<li class="development-item"><h3>([^<]+)<\/h3><span class="badge badge-development">开发中<\/span><\/li>/g)];
   assert.deepEqual(items.map(([, title]) => title), expected);
   assert.equal(list.replace(/<li class="development-item"><h3>[^<]+<\/h3><span class="badge badge-development">开发中<\/span><\/li>/g, '').trim(), '');
   assert.doesNotMatch(section, /<(?:a|button|input|img|script|form|iframe)\b|\b(?:href|src|onclick|tabindex|data-[\w-]+)\s*=/i);
+});
+
+test('development is the final content section after Feishu practices', () => {
+  assert.match(html, /<section class="feishu-practices">[\s\S]*?<\/section>\s*<section class="development" id="development"[^>]*>(?:(?!<\/section>)[\s\S])*<\/section>\s*<\/main>/);
 });
 
 test('the public homepage contains no private project URLs or code', () => {
@@ -70,7 +74,11 @@ test('all three public tools and their previews remain available', () => {
 
 test('the Feishu lightweight-practice entry and downloadable card are public', () => {
   const practices = readFileSync(new URL('feishu-practices.html', root), 'utf8');
-  assert.match(html, /href="\.\/feishu-practices\.html"/);
+  const section = html.match(/<section class="feishu-practices">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(section);
+  assert.match(section, /功能维度、产品维度和综合视角/);
+  assert.doesNotMatch(section, /车型维度/);
+  assert.match(section, /<a class="practice-entry-preview" href="\.\/feishu-practices\.html"[^>]*>\s*<img src="\.\/assets\/feishu-department-daily-card-preview\.png"/);
   for (const title of ['xx专项 需求监控日报', '车型A 需求日报', 'xx部门全量需求每日监控']) assert.match(practices, new RegExp(title));
   for (const jsonName of ['feishu-feature-daily-card.json', 'feishu-vehicle-a-daily-card.json', 'feishu-department-daily-card.json']) assert.match(practices, new RegExp(`href="\\./assets/${jsonName}" download`));
   for (const path of ['assets/feishu-department-daily-card-preview.png', 'assets/feishu-department-daily-card.json', 'assets/feishu-feature-daily-card-preview.png', 'assets/feishu-feature-daily-card.json', 'assets/feishu-vehicle-a-daily-card-preview.png', 'assets/feishu-vehicle-a-daily-card.json']) {
