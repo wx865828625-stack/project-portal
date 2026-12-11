@@ -1,0 +1,50 @@
+{
+  "msg_type": "interactive",
+  "content": {
+    "config": {
+      "wide_screen_mode": true
+    },
+    "header": {
+      "template": "blue",
+      "title": {
+        "tag": "plain_text",
+        "content": "车型维度需求日报｜Modena-L 27C｜2026-12-10"
+      }
+    },
+    "elements": [
+      {
+        "tag": "div",
+        "text": {
+          "tag": "lark_md",
+          "content": "**目标交付版本：Modena-L 27C**\n监控需求 **5** 条｜未完成 **0** 条｜已完成 **5** 条｜高风险 **0** 条｜完成率 **100%**"
+        }
+      },
+      {
+        "tag": "hr"
+      },
+      {
+        "tag": "div",
+        "text": {
+          "tag": "lark_md",
+          "content": "**关键需求（5条）**\n✅ R-ML-01｜车型基础适配｜迭代完成｜11/27\n✅ R-ML-02｜交互冲突治理｜迭代完成｜12/01\n✅ R-ML-03｜多车型配置适配｜迭代完成｜11/24\n✅ R-ML-04｜功能平台化｜迭代完成｜11/27\n✅ R-ML-05｜登录与安全场景适配｜迭代完成｜11/27"
+        }
+      },
+      {
+        "tag": "div",
+        "text": {
+          "tag": "lark_md",
+          "content": "**今日关注**\n转入版本回归与证据归档；下一步验证目标版本回归和配置一致性。"
+        }
+      },
+      {
+        "tag": "note",
+        "elements": [
+          {
+            "tag": "plain_text",
+            "content": "车型维度静态脱敏卡片；仅保留目标交付版本相关需求结论。"
+          }
+        ]
+      }
+    ]
+  }
+}

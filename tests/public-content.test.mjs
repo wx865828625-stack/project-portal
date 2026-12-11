@@ -53,9 +53,9 @@ test('all three public tools and their previews remain available', () => {
 test('the Feishu lightweight-practice entry and downloadable card are public', () => {
   const practices = readFileSync(new URL('feishu-practices.html', root), 'utf8');
   assert.match(html, /href="\.\/feishu-practices\.html"/);
-  assert.match(practices, /座舱需求每日监控卡片/);
-  assert.match(practices, /href="\.\/assets\/feishu-requirement-card\.json" download/);
-  for (const path of ['assets/feishu-requirement-card-preview.png', 'assets/feishu-requirement-card.json']) {
+  for (const title of ['AVM 需求监控日报', 'Modena-L 车型需求日报', '座舱需求每日监控卡片']) assert.match(practices, new RegExp(title));
+  for (const jsonName of ['feishu-avm-feature-card.json', 'feishu-modena-l-card.json', 'feishu-requirement-card.json']) assert.match(practices, new RegExp(`href="\\./assets/${jsonName}" download`));
+  for (const path of ['assets/feishu-requirement-card-preview.png', 'assets/feishu-requirement-card.json', 'assets/feishu-avm-feature-card-preview.png', 'assets/feishu-avm-feature-card.json', 'assets/feishu-modena-l-card-preview.png', 'assets/feishu-modena-l-card.json']) {
     assert.ok(existsSync(new URL(path, root)), `${path} must be present`);
   }
 });
