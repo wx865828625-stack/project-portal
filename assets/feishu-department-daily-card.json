@@ -8,7 +8,7 @@
       "template": "blue",
       "title": {
         "tag": "plain_text",
-        "content": "座舱需求每日监控｜2026-12-10"
+        "content": "xx部门全量需求每日监控｜2026-12-10"
       }
     },
     "elements": [
@@ -16,7 +16,7 @@
         "tag": "div",
         "text": {
           "tag": "lark_md",
-          "content": "**当前版本时间轴｜Modena L 27C · E4U3**\n09/30 版本选项关闭 → 10/26 需求合入DDL → 10/30 准入集测结束 → 11/13 一轮集测结束\n11/23 二轮集测结束 → 11/27 回归测试结束 → 11/30 MRD → <font color=\"red\">**12/30 SRC/Q-Gate（下一里程碑）**</font>"
+          "content": "**当前版本时间轴｜车型A · E4U3**\n09/30 版本选项关闭 → 10/26 需求合入DDL → 10/30 准入集测结束 → 11/13 一轮集测结束\n11/23 二轮集测结束 → 11/27 回归测试结束 → 11/30 MRD → <font color=\"red\">**12/30 SRC/Q-Gate（下一里程碑）**</font>"
         }
       },
       {

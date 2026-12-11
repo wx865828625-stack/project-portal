@@ -32,8 +32,8 @@ jobs:
           node --test tests/*.test.mjs
           mkdir -p _site/assets
           cp index.html feishu-practices.html .nojekyll _site/
-          cp assets/flowplan-preview.png assets/dashboard-preview.png assets/cockpit-story-preview.png assets/project-management-ai-architecture.png assets/feishu-requirement-card-preview.png assets/feishu-avm-feature-card-preview.png assets/feishu-modena-l-card-preview.png _site/assets/
-          cp assets/feishu-requirement-card.json assets/feishu-avm-feature-card.json assets/feishu-modena-l-card.json _site/assets/
+          cp assets/flowplan-preview.png assets/dashboard-preview.png assets/cockpit-story-preview.png assets/project-management-ai-architecture.png assets/feishu-department-daily-card-preview.png assets/feishu-feature-daily-card-preview.png assets/feishu-vehicle-a-daily-card-preview.png _site/assets/
+          cp assets/feishu-department-daily-card.json assets/feishu-feature-daily-card.json assets/feishu-vehicle-a-daily-card.json _site/assets/
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
