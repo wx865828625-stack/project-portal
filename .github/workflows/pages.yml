@@ -30,8 +30,9 @@ jobs:
       - name: Check public content and prepare site
         run: |
           node --test tests/*.test.mjs
-          mkdir -p _site/assets
+          mkdir -p _site/assets _site/nexus-demo
           cp index.html feishu-practices.html .nojekyll _site/
+          cp nexus-demo/index.html nexus-demo/demo.css nexus-demo/demo.js _site/nexus-demo/
           cp assets/flowplan-preview.png assets/dashboard-preview.png assets/cockpit-story-preview.png assets/project-management-ai-architecture.png assets/feishu-department-daily-card-preview.png assets/feishu-feature-daily-card-preview.png assets/feishu-vehicle-a-daily-card-preview.png _site/assets/
           cp assets/feishu-department-daily-card.json assets/feishu-feature-daily-card.json assets/feishu-vehicle-a-daily-card.json _site/assets/
       - name: Configure Pages
