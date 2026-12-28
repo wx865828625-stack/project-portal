@@ -68,7 +68,7 @@ test('all three public tools and their previews remain available', () => {
   ]);
   assert.deepEqual(cards, [
     ['项目甘特图', 'https://wx865828625-stack.github.io/project-gantt/'],
-    ['部门AI资源看板', 'https://wx865828625-stack.github.io/ai-resource-dashboard-demo/'],
+    ['项目人力资源看板', 'https://wx865828625-stack.github.io/ai-resource-dashboard-demo/'],
     ['需求交付和管理分析', 'https://wx865828625-stack.github.io/cockpit-story-analysis-demo/'],
   ]);
   const publicImages = [...html.matchAll(/url\(['"]?(\.\/assets\/[^)'"\s]+)/g)].map(([, path]) => path);
