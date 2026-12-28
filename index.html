@@ -73,7 +73,8 @@
     .badge-development { background:#fff1d8; color:#82500e; }
     .feishu-practices { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:24px; align-items:center; margin:0 0 36px; padding:24px; border:1px solid var(--line); border-radius:14px; background:#fff; }
     .practice-entry-kicker { color:var(--mint); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-    .feishu-practices h2 { margin:8px 0 10px; font-size:25px; line-height:1.18; letter-spacing:-.045em; }
+    .practice-entry-title { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:8px 0 10px; }
+    .feishu-practices h2 { margin:0; font-size:25px; line-height:1.18; letter-spacing:-.045em; }
     .feishu-practices p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
     .practice-entry-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
     .practice-entry-preview { display:block; overflow:hidden; aspect-ratio:44 / 23; border:1px solid var(--line); border-radius:11px; background:#eaf0f5; }
@@ -114,22 +115,22 @@
     <section class="grid" id="project-grid">
       <article class="card">
         <div class="card-visual visual-flow"><div class="visual-label"><span class="kind">Live product</span><strong>FlowPlan</strong></div></div>
-        <div class="card-body"><div class="card-title"><h3>项目甘特图</h3><span class="badge badge-live">在线体验</span></div><p class="desc">面向项目排期的协作工具，支持任务依赖、资源、基线、风险、报表和项目组合视图。</p><div class="tags"><span class="tag">排期</span><span class="tag">资源</span><span class="tag">项目组合</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/project-gantt/" target="_blank" rel="noreferrer">打开工具 ↗</a></div></div>
+        <div class="card-body"><div class="card-title"><h3>项目甘特图</h3><span class="badge badge-live">已投产</span></div><p class="desc">面向项目排期的协作工具，支持任务依赖、资源、基线、风险、报表和项目组合视图。</p><div class="tags"><span class="tag">排期</span><span class="tag">资源</span><span class="tag">项目组合</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/project-gantt/" target="_blank" rel="noreferrer">打开工具 ↗</a></div></div>
       </article>
       <article class="card">
         <div class="card-visual visual-ai"><div class="visual-label"><span class="kind">Live product</span><strong>Project Staffing</strong></div></div>
-        <div class="card-body"><div class="card-title"><h3>项目人力资源看板</h3><span class="badge badge-live">在线体验</span></div><p class="desc">用于研发资源规划的交互式看板，提供投入分析、月度趋势、工作项明细和年度预测视图。</p><div class="tags"><span class="tag">数据看板</span><span class="tag">资源预测</span><span class="tag">合成数据</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/ai-resource-dashboard-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
+        <div class="card-body"><div class="card-title"><h3>项目人力资源看板</h3><span class="badge badge-live">已投产</span></div><p class="desc">用于研发资源规划的交互式看板，提供投入分析、月度趋势、工作项明细和年度预测视图。</p><div class="tags"><span class="tag">数据看板</span><span class="tag">资源预测</span><span class="tag">合成数据</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/ai-resource-dashboard-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
       </article>
       <article class="card">
         <div class="card-visual visual-story"><div class="visual-label"><span class="kind">Live analytics</span><strong>Story Analytics</strong></div></div>
-        <div class="card-body"><div class="card-title"><h3>需求交付和管理分析</h3><span class="badge badge-live">在线体验</span></div><p class="desc">围绕交付状态、效能、范围负荷和数据质量的交互式看板，支持迭代筛选、指标公式和周报生成。</p><div class="tags"><span class="tag">需求分析</span><span class="tag">流指标</span><span class="tag">周报</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/cockpit-story-analysis-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
+        <div class="card-body"><div class="card-title"><h3>需求交付和管理分析</h3><span class="badge badge-live">已投产</span></div><p class="desc">围绕交付状态、效能、范围负荷和数据质量的交互式看板，支持迭代筛选、指标公式和周报生成。</p><div class="tags"><span class="tag">需求分析</span><span class="tag">流指标</span><span class="tag">周报</span></div><div class="actions"><a class="action primary" href="https://wx865828625-stack.github.io/cockpit-story-analysis-demo/" target="_blank" rel="noreferrer">打开看板 ↗</a></div></div>
       </article>
     </section>
 
     <section class="feishu-practices">
       <div>
         <span class="practice-entry-kicker">Feishu Lightweight Practices</span>
-        <h2>飞书轻实践</h2>
+        <div class="practice-entry-title"><h2>飞书轻实践</h2><span class="badge badge-live">已投产</span></div>
         <p>汇总无需独立产品页面、可以直接在飞书里使用的小卡片和自动化实践。当前收录功能维度、产品维度和综合视角的需求日报卡片。</p>
         <div class="practice-entry-actions">
           <a class="action primary" href="./feishu-practices.html">进入轻实践汇总 ↗</a>

@@ -17,6 +17,7 @@
     .hero { padding:70px 0 44px; display:grid; grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr); gap:46px; align-items:end; }
     .eyebrow { color:var(--blue); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin:0 0 15px; }
     h1 { margin:0; font-size:clamp(42px,6vw,68px); line-height:1.02; letter-spacing:-.065em; }
+    .practice-title { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
     .lead { max-width:730px; margin:20px 0 0; color:var(--muted); font-size:17px; }
     .hero-note { padding:10px 0 8px 22px; border-left:3px solid var(--blue); }
     .hero-note strong { display:block; font-size:14px; margin-bottom:8px; }
@@ -30,7 +31,7 @@
     .practice-visual.cover img { height:100%; object-fit:cover; object-position:top; }
     .practice-body { padding:25px; display:flex; flex-direction:column; justify-content:center; }
     .practice.wide .practice-body { padding:32px; }
-    .tag { display:inline-flex; width:fit-content; padding:5px 8px; border-radius:999px; background:#e7f8f1; color:#148461; font-size:10px; font-weight:800; }
+    .tag, .production-badge { display:inline-flex; width:fit-content; padding:5px 8px; border-radius:999px; background:#e7f8f1; color:#148461; font-size:10px; font-weight:800; }
     .practice h2 { margin:12px 0 9px; font-size:23px; line-height:1.2; letter-spacing:-.04em; }
     .practice p { margin:0; color:var(--muted); font-size:13px; }
     .facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:19px 0; }
@@ -70,7 +71,7 @@
     <section class="shell hero">
       <div>
         <p class="eyebrow">Feishu Lightweight Practices</p>
-        <h1>飞书轻实践</h1>
+        <div class="practice-title"><h1>飞书轻实践</h1><span class="production-badge">已投产</span></div>
         <p class="lead">汇总不需要独立产品页面、可以直接在飞书里使用的小卡片和自动化实践。当前收录功能维度、车型维度和综合视角的三套需求日报卡片。</p>
       </div>
       <aside class="hero-note"><strong>收录原则</strong><p>轻量、可复制、能直接落到飞书工作流；每个实践保留预览、适用场景和可下载文件。</p></aside>

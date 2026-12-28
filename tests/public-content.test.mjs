@@ -61,11 +61,12 @@ test('the architecture preview is public while editable source files remain priv
   }
 });
 
-test('all three public tools and their previews remain available', () => {
-  const cards = [...html.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map(([, card]) => [
-    card.match(/<h3>([^<]+)<\/h3>/)?.[1],
-    card.match(/href="([^"]+)"/)?.[1],
-  ]);
+test('all three public tools show production status and keep their original links and previews', () => {
+  const cards = [...html.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map(([, card]) => {
+    const title = card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1];
+    assert.match(card, /<\/h3>\s*<span\b[^>]*>\s*已投产\s*<\/span>/, title);
+    return [title, card.match(/href="([^"]+)"/)?.[1]];
+  });
   assert.deepEqual(cards, [
     ['项目甘特图', 'https://wx865828625-stack.github.io/project-gantt/'],
     ['项目人力资源看板', 'https://wx865828625-stack.github.io/ai-resource-dashboard-demo/'],
@@ -80,6 +81,9 @@ test('the Feishu lightweight-practice entry and downloadable card are public', (
   const practices = readFileSync(new URL('feishu-practices.html', root), 'utf8');
   const section = html.match(/<section class="feishu-practices">([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section);
+  assert.match(section, /<h2\b[^>]*>飞书轻实践<\/h2>\s*<span\b[^>]*>\s*已投产\s*<\/span>/);
+  assert.match(practices, /<h1\b[^>]*>飞书轻实践<\/h1>\s*<span\b[^>]*>\s*已投产\s*<\/span>/);
+  assert.match(section, /<a\b[^>]*href="\.\/feishu-practices\.html"[^>]*>进入轻实践汇总 ↗<\/a>/);
   assert.match(section, /功能维度、产品维度和综合视角/);
   assert.doesNotMatch(section, /车型维度/);
   assert.match(section, /<a class="practice-entry-preview" href="\.\/feishu-practices\.html"[^>]*>\s*<img src="\.\/assets\/feishu-department-daily-card-preview\.png"/);
