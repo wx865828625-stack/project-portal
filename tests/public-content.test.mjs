@@ -62,11 +62,15 @@ test('the architecture preview is public while editable source files remain priv
 });
 
 test('all three public tools and their previews remain available', () => {
-  const repositories = ['project-gantt', 'ai-resource-dashboard-demo', 'cockpit-story-analysis-demo'];
-  assert.equal((html.match(/<article class="card">/g) || []).length, 3);
-  for (const repository of repositories) {
-    assert.ok(html.includes(`href="https://wx865828625-stack.github.io/${repository}/"`));
-  }
+  const cards = [...html.matchAll(/<article class="card">([\s\S]*?)<\/article>/g)].map(([, card]) => [
+    card.match(/<h3>([^<]+)<\/h3>/)?.[1],
+    card.match(/href="([^"]+)"/)?.[1],
+  ]);
+  assert.deepEqual(cards, [
+    ['项目甘特图', 'https://wx865828625-stack.github.io/project-gantt/'],
+    ['部门AI资源看板', 'https://wx865828625-stack.github.io/ai-resource-dashboard-demo/'],
+    ['需求交付和管理分析', 'https://wx865828625-stack.github.io/cockpit-story-analysis-demo/'],
+  ]);
   const publicImages = [...html.matchAll(/url\(['"]?(\.\/assets\/[^)'"\s]+)/g)].map(([, path]) => path);
   assert.equal(publicImages.length, 3);
   for (const path of publicImages) assert.ok(existsSync(new URL(path, root)), `${path} must be present`);
