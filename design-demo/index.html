@@ -1,65 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#193844">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="体验行业流程设计：选择行业和阶段，查看负责人及交付物，勾选示例验收条件。">
-  <title>AI 项目管理体系设计 · 公开示例</title>
-  <link rel="stylesheet" href="./design.css">
-  <script defer src="./design.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-PMOS · AI 项目管理系统 — 全套设计方案</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="AI-PMOS 原版公开预览：系统总体架构与多行业项目管理导航。">
+<link rel="stylesheet" href="./design.css">
+<script src="./design.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#workbench">跳到设计工作台</a>
-  <header class="mast">
-    <div class="wrap">
-      <nav class="topline" aria-label="页面导航">
-        <a href="../#development"><span aria-hidden="true">←</span> 返回项目展示页</a>
-        <span class="public-label">公开示例</span>
-      </nav>
-      <p class="eyebrow">PROJECT SPACE / 设计工作台</p>
-      <h1>AI 项目管理体系设计</h1>
-      <p class="intro">同一套管理思路，如何用在不同项目上？选择一个行业，逐阶段查看谁负责、交付什么，以及怎样验收。</p>
-    </div>
-  </header>
-  <main id="workbench" class="wrap workspace" tabindex="-1">
-    <noscript><p class="notice">请启用 JavaScript 以选择行业并查看示例。</p></noscript>
-    <aside class="selector panel" aria-labelledby="flow-title">
-      <h2 id="flow-title">选择项目流程</h2>
-      <label for="industry">行业场景</label>
-      <select id="industry"></select>
-      <p id="scenario" class="scenario"></p>
-      <h3 id="stage-label">项目阶段</h3>
-      <div id="stages" role="group" aria-labelledby="stage-label"></div>
-    </aside>
-    <section class="phase panel" aria-labelledby="phase-title">
-      <header class="phase-head">
-        <p class="eyebrow">当前阶段</p>
-        <h2 id="phase-title">阶段设计</h2>
-      </header>
-      <div class="phase-main">
-        <dl class="facts">
-          <div><dt>负责角色</dt><dd id="owner"></dd></div>
-          <div><dt>关键交付物</dt><dd id="deliverable"></dd></div>
-        </dl>
-        <section class="output" aria-labelledby="output-label">
-          <h3 id="output-label">交付物示例</h3>
-          <p id="output-example"></p>
-        </section>
-        <section class="review" aria-labelledby="review-title">
-          <div class="review-head"><h3 id="review-title">验收清单</h3><span id="progress" role="status" aria-live="polite" aria-atomic="true"></span></div>
-          <p class="hint">试着勾选满足的条件，看看这个阶段是否已经准备好交付。</p>
-          <ul id="checklist"></ul>
-        </section>
-        <section class="assistant" aria-labelledby="prompt-title">
-          <h3 id="prompt-title">给 AI 的提示词示例</h3>
-          <p id="ai-prompt"></p>
-          <small>仅展示提示词示例，不调用模型。</small>
-        </section>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap"><strong>Project Space</strong><span>本页使用虚构场景；勾选仅在当前页面生效，不会更改实际项目。</span></footer>
+<nav aria-label="设计中心导航"><div class="nav-in">
+  <div class="logo">AI-PMOS 设计中心</div>
+  <a class="n" href="#guide">使用引导</a><a class="n" href="#arch">系统架构</a><a class="n" href="#industries">行业入口</a>
+  <a class="n back" href="../#development">← 返回项目展示页</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>AI 原生 · 多行业项目管理操作系统<br>全套设计方案</h1>
+  <p class="sub">完整方案从行业入口组织「端到端业务流程（可编辑）+ 全套实物模板 + 分层指标看板 + AI 场景助手 + 配置入口」。
+  服务从公司最高层（CEO / 总裁 / PMO 总监）到最执行层（工程师 / 专员），覆盖 12 大场景域的全部工作流程。</p>
+  <p class="scope-note">公开预览：以下为完整方案的规模；访客可浏览首页、系统架构和行业导航，完整文档与模板不公开。</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>行业入口</span></div>
+    <div class="stat"><b>98</b><span>实物模板</span></div>
+    <div class="stat"><b>12</b><span>场景应用域</span></div>
+    <div class="stat"><b>10</b><span>AI 能力</span></div>
+    <div class="stat"><b>37</b><span>架构/流程图</span></div>
+    <div class="stat"><b>22</b><span>设计文档</span></div>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#guide">3 步上手 →</a>
+    <a class="btn ghost" href="#industries">选择我的行业</a>
+    <a class="btn ghost" href="#arch">查看系统架构</a>
+  </div>
+</div></header>
+
+<main>
+<section id="guide"><div class="wrap">
+  <h2 class="sec">使用引导 · 3 步上手</h2>
+  <p class="sec-note">下列三步是原版的使用方式。访客可在行业入口了解方法与典型交付物；模板与角色手册仅在私有完整版中提供。</p>
+  <div class="grid g3">
+    <div class="card step"><div class="num">1</div><h3>选行业 · 看业务流程</h3>
+      <p>在下方「行业入口」选择自己的行业，查看典型痛点、管理方法和交付物。完整业务流程图与阶段门径表收录在相应行业方案中。</p></div>
+    <div class="card step"><div class="num">2</div><h3>拿模板 · 填即可用</h3>
+      <p>完整版可按使用阶段选用模板。全库 98 个模板 = 18 个通用 + 10 行业 × 8 个专属；公开预览不提供文件下载。</p></div>
+    <div class="card step"><div class="num">3</div><h3>用 AI · 复制话术</h3>
+      <p>翻开角色手册第 4 章「AI 用法卡片」，把话术复制进 AI 助手即可。每张卡片标注「我要确认什么」，确保人机协同不失控、责任不落空。</p></div>
+  </div>
+</div></section>
+
+<section id="arch"><div class="wrap">
+  <h2 class="sec">系统总体架构</h2>
+  <p class="sec-note">七层架构 + 两大横切（行业包插拔 / 配置生效机制）。下图及导览对访客开放；完整架构设计文档不公开。</p>
+  <div class="imgbox"><a href="./architecture.png" target="_blank" rel="noopener noreferrer" aria-label="查看原版总体分层架构图大图（新窗口）"><img src="./architecture.png" alt="总体分层架构图"></a>
+    <div class="cap">总体分层架构：用户触达层 → 行业门户层 → 场景应用层（12 域）→ 平台服务层（Agent Orchestrator）→ AI 能力层 → 数据层，两侧为集成连接体系与治理体系</div></div>
+  <div class="grid g2">
+    <div class="card"><h3>12 大场景应用域</h3>
+      <div class="chips"><span class="chip">战略与组合</span><span class="chip">立项与论证</span><span class="chip">计划与WBS</span><span class="chip">执行与协同</span><span class="chip">进度与成本</span><span class="chip">风险与问题</span><span class="chip">质量与评审</span><span class="chip">资源与人力</span><span class="chip">沟通与报告</span><span class="chip">变更与决策</span><span class="chip">知识与复盘</span><span class="chip">合规与审计</span></div>
+      <p class="dim">覆盖从战略到复盘的全部工作场景，每个域都有：能力清单 + 对应角色 + 产出模板。</p></div>
+    <div class="card"><h3>10 大 AI 能力</h3>
+      <div class="chips"><span class="chip ai">需求结构化拆解</span><span class="chip ai">智能计划排期</span><span class="chip ai">风险预测预警</span><span class="chip ai">资源成本优化</span><span class="chip ai">报告文档生成</span><span class="chip ai">文档方案审查</span><span class="chip ai">质量测试预测</span><span class="chip ai">知识检索复用</span><span class="chip ai">决策模拟推演</span><span class="chip ai">智能问数洞察</span></div>
+      <p class="dim">每项能力都定义了：输入 / 处理 / 输出 / <b>人工确认点</b> / 依赖数据，人机协同不失控。</p></div>
+  </div>
+</div></section>
+
+<section id="industries"><div class="wrap">
+  <h2 class="sec">行业入口 · 选择你的行业</h2>
+  <p class="sec-note">点击行业名可筛选卡片，查看各行业的管理方法、典型痛点和交付物。完整行业方案、业务流程文档及实物模板保留在私有版本中。</p>
+  <div class="filterbar" role="group" aria-label="筛选行业"><button type="button" aria-pressed="true" class="fbtn on" data-k="all">全部行业</button><button type="button" aria-pressed="false" class="fbtn" data-k="软件与互联网">软件与互联网</button><button type="button" aria-pressed="false" class="fbtn" data-k="智能硬件与制造">智能硬件与制造</button><button type="button" aria-pressed="false" class="fbtn" data-k="金融科技">金融科技</button><button type="button" aria-pressed="false" class="fbtn" data-k="建筑工程与基础设施">建筑工程与基础设施</button><button type="button" aria-pressed="false" class="fbtn" data-k="医药与医疗器械">医药与医疗器械</button><button type="button" aria-pressed="false" class="fbtn" data-k="市场品牌与内容">市场品牌与内容</button><button type="button" aria-pressed="false" class="fbtn" data-k="咨询与专业服务">咨询与专业服务</button><button type="button" aria-pressed="false" class="fbtn" data-k="教育培训">教育培训</button><button type="button" aria-pressed="false" class="fbtn" data-k="人工智能">人工智能</button><button type="button" aria-pressed="false" class="fbtn" data-k="IT与数字化">IT与数字化</button></div>
+
+        <div class="ind-card" data-name="软件与互联网">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">软互</span><h3>软件与互联网</h3></div>
+            <div class="ind-method">敏捷 · DevOps · 版本交付</div>
+            <p class="ind-pain"><b>典型痛点</b>：需求频繁变更、排期黑盒、线上质量与技术债</p>
+            <ul class="ind-hl"><li>需求规格说明书</li><li>迭代计划与燃尽跟踪</li><li>线上故障复盘报告</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="智能硬件与制造">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">智造</span><h3>智能硬件与制造</h3></div>
+            <div class="ind-method">IPD · 门径管理 · 试产量产</div>
+            <p class="ind-pain"><b>典型痛点</b>：软硬件协同、长周期物料、模具试产与变更代价</p>
+            <ul class="ind-hl"><li>IPD 阶段与门径计划</li><li>设计与过程 FMEA</li><li>量产放行检查表</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="金融科技">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">金融科技</span><h3>金融科技</h3></div>
+            <div class="ind-method">强合规 · 风控 · 变更窗口</div>
+            <p class="ind-pain"><b>典型痛点</b>：合规刚性与交付速度矛盾、模型风险、投产回滚</p>
+            <ul class="ind-hl"><li>监管要求映射与差距分析</li><li>模型验证与风险评估报告</li><li>上线评审与变更窗口计划</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="建筑工程与基础设施">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">建工</span><h3>建筑工程与基础设施</h3></div>
+            <div class="ind-method">WBS/CPM · 造价 · 签证变更</div>
+            <p class="ind-pain"><b>典型痛点</b>：进度失控、成本超支、签证变更黑洞、多方协同</p>
+            <ul class="ind-hl"><li>总进度计划与关键路径</li><li>造价与资金计划表</li><li>签证变更与索赔单</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="医药与医疗器械">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">医药器械</span><h3>医药与医疗器械</h3></div>
+            <div class="ind-method">设计控制 · GxP · 注册申报</div>
+            <p class="ind-pain"><b>典型痛点</b>：法规证据链刚性、周期长、数据完整性与变更代价</p>
+            <ul class="ind-hl"><li>设计控制与 DHF 索引</li><li>ISO14971 风险管理文件</li><li>偏差与 CAPA 报告</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="市场品牌与内容">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">品牌内容</span><h3>市场品牌与内容</h3></div>
+            <div class="ind-method">创意 · 多渠道投放 · 归因</div>
+            <p class="ind-pain"><b>典型痛点</b>：多项目排期冲突、ROI 难衡量、审批链慢、素材混乱</p>
+            <ul class="ind-hl"><li>内容日历与多渠道排期</li><li>投放计划与预算分配表</li><li>效果归因与 ROI 分析</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="咨询与专业服务">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">咨询</span><h3>咨询与专业服务</h3></div>
+            <div class="ind-method">人天计费 · 里程碑交付 · 知识复用</div>
+            <p class="ind-pain"><b>典型痛点</b>：人天超支、人力冲突、质量参差、知识不沉淀</p>
+            <ul class="ind-hl"><li>人天预算与工时费用表</li><li>交付物质量评审表</li><li>结项验收与知识归档</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="教育培训">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">教育</span><h3>教育培训</h3></div>
+            <div class="ind-method">ADDIE · 课程开发 · 柯氏评估</div>
+            <p class="ind-pain"><b>典型痛点</b>：开发周期长、质量标准主观、师资排期冲突、效果难量化</p>
+            <ul class="ind-hl"><li>课程设计方案 ADDIE</li><li>试讲评审与合规检查</li><li>柯氏四级效果评估</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="人工智能">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">AI</span><h3>人工智能</h3></div>
+            <div class="ind-method">数据 · 实验 · MLOps · 合规备案</div>
+            <p class="ind-pain"><b>典型痛点</b>：需求模糊、数据瓶颈、POC 到生产死亡谷、算力成本失控</p>
+            <ul class="ind-hl"><li>可行性评估与 POC 方案</li><li>实验记录与模型评估</li><li>上线评测与安全合规</li></ul>
+          </div>
+        </div>
+        <div class="ind-card" data-name="IT与数字化">
+          <div class="ind-head">
+            <div class="ind-title"><span class="ind-badge">IT数</span><h3>IT与数字化</h3></div>
+            <div class="ind-method">IT 规划 · AS-IS/TO-BE · 上线切换</div>
+            <p class="ind-pain"><b>典型痛点</b>：需求失真、范围蔓延、数据迁移灾难、变革失败</p>
+            <ul class="ind-hl"><li>业务现状与目标流程分析</li><li>数据迁移与质量核对</li><li>上线切换与应急预案</li></ul>
+          </div>
+        </div>
+</div></section>
+</main>
+<footer><div class="wrap"><b>AI-PMOS 设计中心</b> · 原版公开预览</div></footer>
 </body>
 </html>

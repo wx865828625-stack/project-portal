@@ -33,7 +33,7 @@ jobs:
           mkdir -p _site/assets _site/nexus-demo _site/design-demo
           cp index.html feishu-practices.html .nojekyll _site/
           cp nexus-demo/index.html nexus-demo/demo.css nexus-demo/demo.js _site/nexus-demo/
-          cp design-demo/index.html design-demo/design.css design-demo/design.js _site/design-demo/
+          cp design-demo/index.html design-demo/design.css design-demo/design.js design-demo/architecture.png _site/design-demo/
           cp assets/flowplan-preview.png assets/dashboard-preview.png assets/cockpit-story-preview.png assets/project-management-ai-architecture.png assets/feishu-department-daily-card-preview.png assets/feishu-feature-daily-card-preview.png assets/feishu-vehicle-a-daily-card-preview.png _site/assets/
           cp assets/feishu-department-daily-card.json assets/feishu-feature-daily-card.json assets/feishu-vehicle-a-daily-card.json _site/assets/
       - name: Configure Pages
