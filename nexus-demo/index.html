@@ -2,63 +2,18 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
-  <meta name="theme-color" content="#123735">
-  <meta name="description" content="用模拟数据体验 NEXUS 项目监控中心，切换角色和项目，观察同一次任务推进带来的指标变化。">
-  <title>NEXUS · 项目监控中心｜公开体验</title>
-  <link rel="stylesheet" href="./demo.css">
-  <script src="./demo.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="description" content="基于统一项目管理架构的七角色实时监控系统：从战略目标到一线交付，共享事实、统一口径、逐层追溯。">
+  <meta name="theme-color" content="#163c33">
+  <title>NEXUS · 项目监控中心</title>
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip" href="#workspace">跳到监控工作台</a>
-  <header class="mast">
-    <div class="wrap">
-      <nav aria-label="页面导航">
-        <a class="back" href="../#development"><span aria-hidden="true">←</span> 返回项目展示页</a>
-        <span class="mode"><i aria-hidden="true"></i>公开体验 · 模拟数据</span>
-      </nav>
-      <div class="intro">
-        <p class="kicker" lang="en">PROJECT MONITORING</p>
-        <h1>NEXUS · 项目监控中心</h1>
-        <p class="summary">换个角色，看同一个项目。选择你关注的视角，推进一次模拟，观察交付和风险如何变化。</p>
-      </div>
-    </div>
-  </header>
-  <main class="wrap" id="workspace" tabindex="-1">
-    <noscript><p class="notice">此体验需要启用 JavaScript 才能加载模拟数据。你仍可通过页首返回项目展示页。</p></noscript>
-    <section class="controls" aria-labelledby="settings-title">
-      <div class="settings">
-        <div class="settings-copy">
-          <h2 id="settings-title">视角与范围</h2>
-          <p>切换后，指标和明细同步更新。</p>
-        </div>
-        <label for="role-select">查看角色<select id="role-select"></select></label>
-        <label for="project-select">项目范围<select id="project-select"></select></label>
-      </div>
-      <div class="simulation">
-        <div class="log">
-          <span class="log-label">模拟动态</span>
-          <p id="event" role="status" aria-live="polite" aria-atomic="true">尚未推进模拟。</p>
-        </div>
-        <div class="buttons">
-          <button class="advance" type="button" id="advance">推进一次模拟</button>
-          <button class="reset" type="button" id="reset">重置</button>
-        </div>
-      </div>
-    </section>
-    <section class="overview" aria-labelledby="overview-title">
-      <div class="heading"><span class="overline" lang="en">OVERVIEW</span><h2 id="overview-title">角色概览</h2></div>
-      <p id="role-note" class="role-note"></p>
-      <div id="kpis" class="metrics"></div>
-    </section>
-    <section class="detail" aria-labelledby="table-title">
-      <div class="table-heading"><span class="overline" lang="en">DETAIL</span><h2 id="table-title">项目明细</h2></div>
-      <div class="scroll" role="region" aria-labelledby="table-title" tabindex="0">
-        <table aria-labelledby="table-title"><thead><tr id="table-head"></tr></thead><tbody id="table-body"></tbody></table>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap"><strong>NEXUS</strong><span>本页全部使用虚构的演示数据，不连接实际业务系统。</span></footer>
+  <div id="app"><div class="boot"><span class="brand-symbol">N</span><strong>正在加载模拟项目数据…</strong></div></div>
+  <noscript>请启用 JavaScript 以打开七个角色工作台。<a href="../#development">返回项目展示页</a></noscript>
+  <div id="overlay-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.mjs"></script>
 </body>
 </html>
