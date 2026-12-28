@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193844">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="体验行业流程设计：选择行业和阶段，查看负责人及交付物，勾选示例验收条件。">
+  <title>AI 项目管理体系设计 · 公开示例</title>
+  <link rel="stylesheet" href="./design.css">
+  <script defer src="./design.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">跳到设计工作台</a>
+  <header class="mast">
+    <div class="wrap">
+      <nav class="topline" aria-label="页面导航">
+        <a href="../#development"><span aria-hidden="true">←</span> 返回项目展示页</a>
+        <span class="public-label">公开示例</span>
+      </nav>
+      <p class="eyebrow">PROJECT SPACE / 设计工作台</p>
+      <h1>AI 项目管理体系设计</h1>
+      <p class="intro">同一套管理思路，如何用在不同项目上？选择一个行业，逐阶段查看谁负责、交付什么，以及怎样验收。</p>
+    </div>
+  </header>
+  <main id="workbench" class="wrap workspace" tabindex="-1">
+    <noscript><p class="notice">请启用 JavaScript 以选择行业并查看示例。</p></noscript>
+    <aside class="selector panel" aria-labelledby="flow-title">
+      <h2 id="flow-title">选择项目流程</h2>
+      <label for="industry">行业场景</label>
+      <select id="industry"></select>
+      <p id="scenario" class="scenario"></p>
+      <h3 id="stage-label">项目阶段</h3>
+      <div id="stages" role="group" aria-labelledby="stage-label"></div>
+    </aside>
+    <section class="phase panel" aria-labelledby="phase-title">
+      <header class="phase-head">
+        <p class="eyebrow">当前阶段</p>
+        <h2 id="phase-title">阶段设计</h2>
+      </header>
+      <div class="phase-main">
+        <dl class="facts">
+          <div><dt>负责角色</dt><dd id="owner"></dd></div>
+          <div><dt>关键交付物</dt><dd id="deliverable"></dd></div>
+        </dl>
+        <section class="output" aria-labelledby="output-label">
+          <h3 id="output-label">交付物示例</h3>
+          <p id="output-example"></p>
+        </section>
+        <section class="review" aria-labelledby="review-title">
+          <div class="review-head"><h3 id="review-title">验收清单</h3><span id="progress" role="status" aria-live="polite" aria-atomic="true"></span></div>
+          <p class="hint">试着勾选满足的条件，看看这个阶段是否已经准备好交付。</p>
+          <ul id="checklist"></ul>
+        </section>
+        <section class="assistant" aria-labelledby="prompt-title">
+          <h3 id="prompt-title">给 AI 的提示词示例</h3>
+          <p id="ai-prompt"></p>
+          <small>仅展示提示词示例，不调用模型。</small>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><strong>Project Space</strong><span>本页使用虚构场景；勾选仅在当前页面生效，不会更改实际项目。</span></footer>
+</body>
+</html>

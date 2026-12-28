@@ -24,7 +24,7 @@ test('one administrator entry uses GitHub login for the private admin workspace'
   assert.match(html, /<header\b[\s\S]*>管理员登录<\/a>[\s\S]*?<\/header>/);
 });
 
-test('only NEXUS gets a visitor link in the development section, and it opens the public demo', () => {
+test('each development card opens its own public experience, not a private project', () => {
   const section = html.match(/<section\b[^>]*id="development"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section);
   assert.match(section, /<h2 id="development-title">开发中<\/h2>/);
@@ -34,8 +34,8 @@ test('only NEXUS gets a visitor link in the development section, and it opens th
   assert.deepEqual(cards.map(card => card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1]), ['NEXUS · 项目监控中心', 'AI 项目管理体系设计']);
   for (const card of cards) assert.match(card, /<span class="badge badge-development">开发中<\/span>/);
   assert.match(cards[0], /<a\b[^>]*\bhref="https:\/\/wx865828625-stack\.github\.io\/project-portal\/nexus-demo\/"[^>]*>\s*体验看板(?:\s*↗)?\s*<\/a>/);
-  assert.equal((section.match(/<a\b/gi) || []).length, 1);
-  assert.doesNotMatch(cards[1], /\b(?:href|tabindex|data-[\w-]+)\s*=/i);
+  assert.match(cards[1], /<a\b[^>]*\bhref="https:\/\/wx865828625-stack\.github\.io\/project-portal\/design-demo\/"[^>]*>\s*体验设计(?:\s*↗)?\s*<\/a>/);
+  assert.equal((section.match(/<a\b/gi) || []).length, 2);
   assert.doesNotMatch(section, /<(?:button|input|img|script|form|iframe)\b|\b(?:src|on\w+)\s*=/i);
 });
 
