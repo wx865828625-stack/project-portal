@@ -51,10 +51,33 @@
 </div></section>
 
 <section id="arch"><div class="wrap">
-  <h2 class="sec">系统总体架构</h2>
-  <p class="sec-note">七层架构 + 两大横切（行业包插拔 / 配置生效机制）。下图及导览对访客开放；完整架构设计文档不公开。</p>
-  <div class="imgbox"><a href="./architecture.png" target="_blank" rel="noopener noreferrer" aria-label="查看原版总体分层架构图大图（新窗口）"><img src="./architecture.png" alt="总体分层架构图"></a>
-    <div class="cap">总体分层架构：用户触达层 → 行业门户层 → 场景应用层（12 域）→ 平台服务层（Agent Orchestrator）→ AI 能力层 → 数据层，两侧为集成连接体系与治理体系</div></div>
+  <div class="arch-title">
+    <h2 class="sec">系统总体架构</h2>
+    <a class="arch-original" href="./architecture.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：原版总体分层架构图（新窗口）">查看原图 <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="sec-note">从角色入口到数据底座，按序号看六个系统层级。行业包支持插拔，配置可跨层生效。</p>
+  <figure class="card arch-map" aria-label="三类使用角色、六个系统层级，以及集成与治理的作用范围">
+    <div class="arch-roles">
+      <h3>使用角色</h3>
+      <ul role="list">
+        <li><b>决策层</b>CEO、总裁、PMO 总监</li>
+        <li><b>管理层</b>部门总监、项目经理</li>
+        <li><b>执行层</b>工程师、专员、外部协作方</li>
+      </ul>
+    </div>
+    <ol class="arch-flow" role="list" aria-label="系统层级，从用户触达到数据">
+      <li><span aria-hidden="true">01</span><strong>用户触达层</strong><small>行业工作台、移动端</small></li>
+      <li><span aria-hidden="true">02</span><strong>行业门户层</strong><small>模板中心、指标看板</small></li>
+      <li><span aria-hidden="true">03</span><strong>场景应用层</strong><small>战略到复盘的 12 个域</small></li>
+      <li><span aria-hidden="true">04</span><strong>平台服务层</strong><small>流程引擎、工作流编排</small></li>
+      <li><span aria-hidden="true">05</span><strong>AI 能力层</strong><small>模型路由、知识检索</small></li>
+      <li><span aria-hidden="true">06</span><strong>数据层</strong><small>业务数据、指标、知识</small></li>
+    </ol>
+    <ul class="arch-support" role="list" aria-label="跨层体系与作用范围">
+      <li><b>集成连接体系</b><span>连接平台服务层、数据层</span></li>
+      <li><b>治理体系</b><span>覆盖平台服务层、AI 能力层、数据层</span></li>
+    </ul>
+  </figure>
   <div class="grid g2">
     <div class="card"><h3>12 大场景应用域</h3>
       <div class="chips"><span class="chip">战略与组合</span><span class="chip">立项与论证</span><span class="chip">计划与WBS</span><span class="chip">执行与协同</span><span class="chip">进度与成本</span><span class="chip">风险与问题</span><span class="chip">质量与评审</span><span class="chip">资源与人力</span><span class="chip">沟通与报告</span><span class="chip">变更与决策</span><span class="chip">知识与复盘</span><span class="chip">合规与审计</span></div>

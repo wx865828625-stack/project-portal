@@ -33,12 +33,38 @@ test('the original AI-PMOS home, architecture, and matching ten industry filters
     assert.match(page, new RegExp('<section\\b[^>]*\\bid="' + section + '"'));
     assert.ok(values(page, 'href').includes('#' + section));
   }
-  assert.match(page, /总体分层架构图/);
   const tags = page.match(/<[a-z][^>]*>/gi) || [];
   const withClass = name => tags.filter(tag => values(tag, 'class')[0]?.split(/\s+/).includes(name));
   assert.deepEqual(withClass('fbtn').flatMap(tag => values(tag, 'data-k')), ['all', ...industries]);
   assert.deepEqual(withClass('ind-card').flatMap(tag => values(tag, 'data-name')), industries);
   assert.doesNotMatch(page, /晴窗预约|纸上风景|松果小铺|id="(?:ai-prompt|checklist|phase-title)"/);
+});
+
+test('the inline architecture shows the roles, original layer order, and distinct support relationships', () => {
+  const arch = read('index.html').match(/<section\b[^>]*\bid="arch"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(arch, 'architecture section exists');
+  const map = arch.match(/<figure\b[^>]*class="[^"]*\barch-map\b[^"]*"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
+  assert.ok(map, 'architecture overview exists');
+  const text = html => html.replace(/<[^>]*>/g, '').replace(/\s+/g, '');
+  const listItems = html => [...html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(match => text(match[1]));
+  for (const role of ['决策层', '管理层', '执行层']) assert.ok(text(map).includes(role));
+  const flow = map.match(/<ol\b[^>]*class="[^"]*\barch-flow\b[^"]*"[^>]*>([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(flow, 'main flow is an ordered list');
+  const layers = ['用户触达层', '行业门户层', '场景应用层', '平台服务层', 'AI 能力层', '数据层'];
+  const nodes = listItems(flow);
+  assert.equal(nodes.length, layers.length);
+  layers.forEach((layer, i) => assert.ok(nodes[i].includes(text(layer)), layer));
+
+  // Scope each assertion to the named relationship, not to labels in the main flow.
+  const supportRows = listItems(map);
+  for (const [label, targets] of [
+    ['集成连接体系', ['平台服务层', '数据层']],
+    ['治理体系', ['平台服务层', 'AI 能力层', '数据层']],
+  ]) {
+    const row = supportRows.find(item => item.startsWith(label));
+    assert.ok(row, label);
+    assert.deepEqual(layers.filter(layer => row.includes(text(layer))), targets, label);
+  }
 });
 
 test('guests can navigate the public home and architecture without any private links or integrations', () => {
@@ -54,8 +80,13 @@ test('guests can navigate the public home and architecture without any private l
     }
   }
   assert.deepEqual([...new Set(resources)].sort(), ['architecture.png', 'design.css', 'design.js']);
-  const images = tags.filter(tag => /^<img\b/i.test(tag));
-  assert.ok(images.length && images.every(tag => /^(\.\/)?architecture\.png$/.test(values(tag, 'src')[0])));
+  const originalRefs = tags.filter(tag => [...values(tag, 'src'), ...values(tag, 'href')].some(value => /architecture\.png$/.test(value)));
+  assert.equal(originalRefs.length, 1, 'the long original never loads until requested');
+  assert.match(originalRefs[0], /^<a\b/);
+  assert.deepEqual(values(originalRefs[0], 'href'), ['./architecture.png']);
+  const arch = page.match(/<section\b[^>]*\bid="arch"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok([...arch.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].some(match =>
+    values(match[1], 'href')[0] === './architecture.png' && match[2].includes('查看原图')));
   assert.match(page, /connect-src 'none'/);
   assert.doesNotMatch(page, /<(?:iframe|form|object|embed|base)\b|\s(?:srcset|action|on\w+)=[^\s>]|data:[^\s>]*base64,|http-equiv=["']refresh/i);
   const script = read('design.js');
