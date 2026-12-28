@@ -8,6 +8,14 @@ const privateRepository = 'https://github.com/wx865828625-stack/project-portal-a
 const loginLinks = [...html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g)]
   .filter(([, href]) => href.startsWith('https://github.com/login?'));
 
+test('the homepage introduction does not hard-code portfolio totals or promise universal guest access', () => {
+  const hero = html.match(/<section class="hero">([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(hero, 'homepage introduction must be present');
+  const text = hero.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.doesNotMatch(text, /[\d零一二两三四五六七八九十百]+\s*(?:个|项|套)?\s*(?:公开演示|项目(?:管理工具)?|实践|可在线体验|体系架构)/);
+  assert.doesNotMatch(text, /(?:所有项目|全部项目|每个项目)[^。！？]{0,40}(?:无需登录|免登录|匿名(?:使用|体验|访问))/);
+});
+
 test('one administrator entry uses GitHub login for the private admin workspace', () => {
   assert.equal(loginLinks.length, 1);
   const [, href, label] = loginLinks[0];
