@@ -70,6 +70,7 @@
     .development-item:has(.development-demo-actions) { flex-wrap:wrap; }
     .development-demo-actions { display:flex; align-items:center; gap:8px; margin-inline-start:auto; }
     .badge-development { background:#fff1d8; color:#82500e; }
+    .badge-admin { background:#e8eefb; color:#2f4e8b; }
     .feishu-practices { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr); gap:24px; align-items:center; margin:0 0 36px; padding:24px; border:1px solid var(--line); border-radius:14px; background:#fff; }
     .practice-entry-kicker { color:var(--mint); font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
     .practice-entry-title { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:8px 0 10px; }
@@ -143,11 +144,12 @@
     <section class="development" id="development" aria-labelledby="development-title">
       <header class="development-head">
         <h2 id="development-title">开发中</h2>
-        <p>无需登录即可体验 NEXUS 模拟看板和多车型专项周报助手，或浏览 AI 项目管理体系设计的原版首页、架构和行业导航。完整文档与模板不对外开放。</p>
+        <p>无需登录即可体验 NEXUS 模拟看板和多车型专项周报助手，或浏览 AI 项目管理体系设计的原版首页、架构和行业导航。完整文档与模板不对外开放，管理员可在私有专区查看已整理资料。</p>
       </header>
       <ul class="development-list">
         <li class="development-item"><h3>NEXUS · 项目监控中心</h3><div class="development-demo-actions"><span class="badge badge-development">开发中</span><a class="action primary" href="https://wx865828625-stack.github.io/project-portal/nexus-demo/" aria-label="体验看板：NEXUS 模拟数据演示">体验看板 ↗</a></div></li>
         <li class="development-item"><h3>AI 项目管理体系设计</h3><div class="development-demo-actions"><span class="badge badge-development">开发中</span><a class="action primary" href="https://wx865828625-stack.github.io/project-portal/design-demo/" aria-label="体验设计：AI 项目管理体系设计原版公开视图">体验设计 ↗</a></div></li>
+        <li class="development-item"><h3>AI 项目管理流程学习</h3><div class="development-demo-actions"><span class="badge badge-development">资料已整理</span><span class="badge badge-admin">仅管理员可见</span></div></li>
         <li class="development-item"><h3>周报助手 · 多车型专项周报</h3><div class="development-demo-actions"><span class="badge badge-development">开发中</span><a class="action primary" href="./weekly-demo/" aria-label="体验周报助手：多车型专项模拟周报">体验周报 ↗</a></div></li>
       </ul>
     </section>

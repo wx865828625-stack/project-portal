@@ -24,18 +24,20 @@ test('one administrator entry uses GitHub login for the private admin workspace'
   assert.match(html, /<header\b[\s\S]*>管理员登录<\/a>[\s\S]*?<\/header>/);
 });
 
-test('each development card opens its own public experience, not a private project', () => {
+test('development cards distinguish public experiences from private administrator material', () => {
   const section = html.match(/<section\b[^>]*id="development"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(section);
   assert.match(section, /<h2 id="development-title">开发中<\/h2>/);
   const list = section.match(/<ul class="development-list">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(list);
   const cards = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, card]) => card);
-  assert.deepEqual(cards.map(card => card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1]), ['NEXUS · 项目监控中心', 'AI 项目管理体系设计', '周报助手 · 多车型专项周报']);
-  for (const card of cards) assert.match(card, /<span class="badge badge-development">开发中<\/span>/);
+  assert.deepEqual(cards.map(card => card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1]), ['NEXUS · 项目监控中心', 'AI 项目管理体系设计', 'AI 项目管理流程学习', '周报助手 · 多车型专项周报']);
+  for (const card of cards) assert.match(card, /<span class="badge badge-development">[^<]+<\/span>/);
   assert.match(cards[0], /<a\b[^>]*\bhref="https:\/\/wx865828625-stack\.github\.io\/project-portal\/nexus-demo\/"[^>]*>\s*体验看板(?:\s*↗)?\s*<\/a>/);
   assert.match(cards[1], /<a\b[^>]*\bhref="https:\/\/wx865828625-stack\.github\.io\/project-portal\/design-demo\/"[^>]*>\s*体验设计(?:\s*↗)?\s*<\/a>/);
-  assert.match(cards[2], /<a\b[^>]*\bhref="\.\/weekly-demo\/"[^>]*>\s*体验周报(?:\s*↗)?\s*<\/a>/);
+  assert.match(cards[2], /<span class="badge badge-development">资料已整理<\/span>/);
+  assert.match(cards[2], /<span class="badge badge-admin">仅管理员可见<\/span>/);
+  assert.match(cards[3], /<a\b[^>]*\bhref="\.\/weekly-demo\/"[^>]*>\s*体验周报(?:\s*↗)?\s*<\/a>/);
   assert.equal((section.match(/<a\b/gi) || []).length, 3);
   assert.doesNotMatch(section, /<(?:button|input|img|script|form|iframe)\b|\b(?:src|on\w+)\s*=/i);
 });
