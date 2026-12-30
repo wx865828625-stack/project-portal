@@ -26,7 +26,7 @@
     <nav class="steps" aria-label="编写流程">
       <button type="button" id="step-source" aria-controls="sources"><span>01</span> 查看材料</button>
       <button type="button" id="step-review" aria-controls="review" aria-current="step"><span>02</span> 核对与分区</button>
-      <button type="button" id="step-draft" aria-controls="draft"><span>03</span> 编辑与复制</button>
+      <button type="button" id="step-draft" aria-controls="draft"><span>03</span> 预览与编辑</button>
     </nav>
     <section id="sources" aria-labelledby="source-title" hidden>
       <div class="panel">
@@ -54,15 +54,21 @@
     </section>
     <section id="draft" aria-labelledby="draft-title" hidden>
       <div class="panel">
-        <div class="panel-head"><div><h2 id="draft-title">负责人周报草稿</h2><p>保留项目组合总览、项目汇报区和项目飞阅区。修改后可直接复制。</p></div></div>
+        <div class="panel-head"><div><h2 id="draft-title">负责人周报</h2><p>先看本周变化与待决策事项，再按车型核对专项。切换到编辑后，手动修改会同步到预览。</p></div></div>
         <p class="notice" id="stale" hidden>来源设置或核对结果有变化。旧稿保留，点击「重新生成」可更新。</p>
         <div class="editor-actions">
+          <div class="draft-modes" role="group" aria-label="周报视图">
+            <button type="button" id="preview-mode" aria-controls="preview" aria-pressed="true">成稿预览</button>
+            <button type="button" id="edit-mode" aria-controls="output" aria-pressed="false">编辑草稿</button>
+          </div>
+          <button type="button" class="secondary" id="expand-all" aria-controls="preview">展开全部专项</button>
           <button type="button" class="secondary" id="regenerate">重新生成</button>
           <button type="button" class="primary" id="copy">复制周报</button>
           <span id="copy-status" role="status"></span>
         </div>
+        <article id="preview" aria-label="负责人周报成稿预览"></article>
         <label class="sr-only" for="output">可编辑的 Markdown 周报</label>
-        <textarea id="output" spellcheck="false" rows="25"></textarea>
+        <textarea id="output" spellcheck="false" rows="25" hidden></textarea>
       </div>
     </section>
     <dialog id="confirm">

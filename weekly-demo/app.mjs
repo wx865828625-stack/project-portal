@@ -1,4 +1,5 @@
 import {weeks,projects,light,reasons,mergeStatus} from './engine.mjs';
+import {buildReport,renderPreview} from './report.mjs';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opt = (value,text,chosen) => '<option value="'+esc(value)+'" '+(chosen?'selected':'')+'>'+esc(text)+'</option>';
@@ -28,8 +29,6 @@ const active=()=>list()[selected];
 const current=()=>active().versions[version];
 const note=v=>v.note?.trim()||'';
 const pending=v=>v.issues.length&&!v.confirmed;
-const decision=v=>v.decision?.trim();
-const statusChange=(a,b)=>(a||'无基线')+' → '+b;
 const outcome=v=>v.assigned==='none'?'仅项目层':v.assigned==='yes'?'经核对归入版本':mergeStatus(v,week);
 function changed(){
   if(state().draft!==null)state().stale=true;
@@ -111,43 +110,33 @@ $('source-settings').onchange=e=>{
 };
 $('reference-settings').onchange=changed;
 function report(){
-  const lines=['# 多车型专项周报 ｜ '+periods[week]+'（模拟）',''];
-  const links=[...$('reference-settings').querySelectorAll(':checked')].map(c=>c.value);
-  if(links.length)lines.push('参考入口：'+links.join(' · ')+'（演示占位）','');
-  lines.push('## 一、项目组合总览','','| 车型 | 阶段及节点 | 状态变化 | 本周重点 |','| --- | --- | --- | --- |');
-  for(const p of list()){
-    const key=p.versions.filter(v=>reasons(v).length);
-    if(!key.length)key.push(p.versions.find(v=>v.status===light(p))||p.versions[0]);
-    const cells=[p.name+' · '+p.specialties.length+' 个专项',p.stage+' · '+key.map(v=>v.version+' '+v.node).join('；'),statusChange(p.prev,light(p)),key.map(v=>v.topic+'：'+(v.change||decision(v)||v.progress)).join('；')];
-    lines.push('| '+cells.map(s=>s.replaceAll('|','／').replace(/\s+/g,' ')).join(' | ')+' |');
-  }
-  for(const area of [1,2]){
-    lines.push('',area===1?'## 二、项目汇报区':'## 三、项目飞阅区','');
-    const members=list().filter(p=>lane(p)===area);
-    if(!members.length)lines.push('本周无项目。');
-    for(const p of members){
-      lines.push('### '+p.name+' · '+light(p)+(area===1?' ｜ '+reasons(p).join('、'):''),
-        '需求已验收 '+p.done+'/'+p.total+'（去重后）');
-      for(const topic of p.specialties){
-        lines.push('#### '+topic.name+' · '+light(topic));
-        for(const v of topic.versions){
-          lines.push('- '+v.version+'（'+statusChange(v.prev,v.status)+'）：'+v.progress+' '+v.node+'。');
-          if(v.change)lines.push('  - 节点变化：'+v.change);
-          if(v.highlight)lines.push('  - 亮点：'+v.highlight);
-          if(v.defect)lines.push('  - '+v.defectId+' '+v.defect+'；'+outcome(v)+(pending(v)?'，待确认':'')+'。');
-          if(area===1){
-            if(v.impact)lines.push('  - 影响：'+v.impact);
-            if(v.action)lines.push('  - 措施：'+v.action);
-            if(decision(v))lines.push('  - 待决策：'+decision(v));
-          }
-          if(note(v))lines.push('  - 项目经理补充：'+note(v));
-        }
-      }
-      lines.push('');
-    }
-  }
-  return lines.join('\n');
+  const refs=[...$('reference-settings').querySelectorAll(':checked')].map(c=>c.value);
+  return buildReport(list(),week,refs);
 }
+function syncExpansion(){
+  const folds=[...$('preview').querySelectorAll('details')];
+  $('expand-all').hidden=$('preview').hidden||!folds.length;
+  $('expand-all').textContent=folds.every(d=>d.open)?'收起常规专项':'展开全部专项';
+}
+function draftMode(editing){
+  $('preview').hidden=editing;
+  $('output').hidden=!editing;
+  $('preview-mode').setAttribute('aria-pressed',String(!editing));
+  $('edit-mode').setAttribute('aria-pressed',String(editing));
+  if(!editing)$('preview').innerHTML=renderPreview($('output').value);
+  $('copy-status').textContent='';
+  syncExpansion();
+  $('copy').textContent=editing?'复制 Markdown':'复制周报';
+}
+$('preview-mode').onclick=()=>draftMode(false);
+$('edit-mode').onclick=()=>{draftMode(true);$('output').focus()};
+$('preview').addEventListener('toggle',syncExpansion,true);
+$('expand-all').onclick=()=>{
+  const folds=[...$('preview').querySelectorAll('details')];
+  const open=folds.some(d=>!d.open);
+  for(const d of folds)d.open=open;
+  syncExpansion();
+};
 function show(next){
   tab=next;
   for(const [id,page] of [['source','sources'],['review','review'],['draft','draft']]){
@@ -159,6 +148,7 @@ function show(next){
     const g=state();
     if(g.draft===null)g.draft=report();
     $('output').value=g.draft;$('stale').hidden=!g.stale;
+    draftMode(false);
     $('copy-status').textContent='';
   }
 }
@@ -174,8 +164,19 @@ function generate(){
 $('confirm').onclose=()=>{if($('confirm').returnValue==='replace'){state().edited=false;generate()}};
 $('output').oninput=()=>{state().draft=$('output').value;state().edited=true;$('copy-status').textContent=''};
 $('copy').onclick=async()=>{
-  try{await navigator.clipboard.writeText($('output').value);$('copy-status').textContent='已复制周报'}
-  catch{$('output').select();$('copy-status').textContent='已选中草稿，请按 ⌘C 或 Ctrl+C 复制'}
+  try{
+    const text=$('output').value;
+    if(!$('preview').hidden && window.ClipboardItem && navigator.clipboard?.write){
+      const doc=$('preview').cloneNode(true);
+      for(const fold of doc.querySelectorAll('details'))fold.replaceWith(fold.querySelector('ul'));
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html':new Blob([doc.innerHTML],{type:'text/html'}),
+        'text/plain':new Blob([text],{type:'text/plain'})
+      })]);
+    }else await navigator.clipboard.writeText(text);
+    $('copy-status').textContent='已复制完整周报';
+  }
+  catch{draftMode(true);$('output').select();$('copy-status').textContent='已选中草稿，请按 ⌘C 或 Ctrl+C 复制'}
 };
 $('week').onchange=()=>{
   week=+$('week').value;selected=version=filter=0;

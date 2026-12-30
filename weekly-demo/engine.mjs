@@ -1,4 +1,4 @@
-import {extraTopics} from './samples.mjs';
+import {extraTopics,milestones} from './samples.mjs';
 
 // All dates and records in this module are fabricated for the public demo.
 export const weeks = [
@@ -19,6 +19,7 @@ const vehicles = [
     {version:'V2.4', status:'风险', prev:'风险', node:'6/22 跨域接口评审',
       topic:'设备互联', progress:'完成设备配对接口定义，待确认断连恢复策略。',
       impact:'接口依赖仍待关闭，延续上周风险。', action:'接口负责人继续跟踪跨域联调窗口。',
+      priorImpact:'接口依赖尚未关闭，影响跨域联调。',
       total:5, done:2, priorDone:1, shared:true}
   ]},
   {stage:'验证排期', versions:[
@@ -50,7 +51,8 @@ const vehicles = [
   {stage:'集成测试', versions:[
     {version:'V2.1', status:'关注', prev:'关注', node:'6/20 能耗回归', topic:'能耗监测',
       progress:'补齐快充曲线历史记录，低温数据仍在收集。',
-      impact:'低温关注项延续，暂无新升级事项。', action:'整车测试组继续执行原定回归。',
+      impact:'低温数据仍在收集，关注项延续。', action:'整车测试组继续执行原定回归。',
+      priorImpact:'低温样本不足，仍需补测。',
       total:7, done:5, priorDone:4}
   ]},
   {stage:'阶段收尾', versions:[
@@ -127,6 +129,7 @@ const steps = ['规则确认','接口定义','边界校验','异常处理','稳�
 
 export function projects(week = 0) {
   if (!weeks[week]) return [];
+  const previous = week === 0 ? projects(1) : [];
   return vehicles.map((vehicle, index) => {
     const code = String.fromCharCode(65 + index);
     const name = '车型' + code;
@@ -185,7 +188,7 @@ export function projects(week = 0) {
         node:week ? seed.priorNode ?? seed.node : seed.node, change:week ? '' : seed.change ?? '',
         decision:week ? '' : seed.decision ?? '',
         progress:week ? `${topic}截至本周完成 ${countDone(deduped)} 条需求验收，继续跟进下一个节点。` : seed.progress,
-        impact:week ? '' : seed.impact ?? '', action:week ? '' : seed.action ?? '',
+        impact:week ? seed.priorImpact ?? '' : seed.impact ?? '', action:week ? '' : seed.action ?? '',
         branch, ddl:seed.ddl ?? '2026-06-12 18:00', merged, mergeBranch, defect,
         defectId:defect ? `BUG-${code}${vi + 1}-01` : '',
         report:week ? `${topic}子项：继续推进验收和联调准备。` : seed.report ?? seed.progress,
@@ -196,13 +199,14 @@ export function projects(week = 0) {
       return v;
     });
     const records = unique(versions.flatMap(v => v.requirements));
+    const lastWeekDone = previous[index]?.done ?? null;
     const byTopic = new Map();
     for (const v of versions) {
       if (!byTopic.has(v.topic)) byTopic.set(v.topic, {name:v.topic, versions:[]});
       byTopic.get(v.topic).versions.push(v);
     }
     const specialties = [...byTopic.values()];
-    const project = {name, stage:vehicle.stage, specialties, versions, override:'', total:records.length, done:countDone(records)};
+    const project = {name, stage:vehicle.stage, milestones:milestones[index], specialties, versions, override:'', total:records.length, done:countDone(records), lastWeekDone};
     project.status = light(project);
     project.prev = week ? '' : light(project, 'prev');
     return project;

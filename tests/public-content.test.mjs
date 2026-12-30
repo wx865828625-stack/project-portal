@@ -41,7 +41,7 @@ test('each development card opens its own public experience, not a private proje
 });
 
 test('the weekly-report demo ships only its self-contained simulated experience', () => {
-  const files = ['index.html', 'styles.css', 'app.mjs', 'engine.mjs', 'samples.mjs'];
+  const files = ['index.html', 'styles.css', 'app.mjs', 'engine.mjs', 'samples.mjs', 'report.mjs'];
   const workflow = readFileSync(new URL('.github/workflows/pages.yml', root), 'utf8');
   const copy = workflow.match(/^\s*cp (weekly-demo\/[^\n]+) _site\/weekly-demo\/\s*$/m)?.[1];
   assert.equal(copy, files.map(file => `weekly-demo/${file}`).join(' '));
