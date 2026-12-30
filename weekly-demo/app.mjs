@@ -38,7 +38,8 @@ function changed(){
 function overview(){
   const n=list().filter(p=>lane(p)===1).length;
   const issues=list().flatMap(p=>p.versions).filter(pending).length;
-  $('metrics').innerHTML=[[list().length,'车型专项'],[n,'会上汇报'],[list().length-n,'自行飞阅'],[issues,'合入待核对']].map(([n,t])=>'<div class="metric"><strong>'+n+'</strong><span>'+t+'</span></div>').join('');
+  const count=list().reduce((sum,p)=>sum+p.specialties.length,0);
+  $('metrics').innerHTML=[[list().length,'车型 · '+count+' 个专项'],[n,'会上汇报'],[list().length-n,'自行飞阅'],[issues,'合入待核对']].map(([n,t])=>'<div class="metric"><strong>'+n+'</strong><span>'+t+'</span></div>').join('');
 }
 function renderTable(){
   const rows=list().map((p,i)=>({p,i})).filter(({p})=>!filter||lane(p)===filter);
@@ -47,7 +48,7 @@ function renderTable(){
   $('filters').innerHTML=lanes.map((f,i)=>'<button data-filter="'+i+'" aria-pressed="'+(filter===i)+'">'+f+' '+list().filter(p=>!i||lane(p)===i).length+'</button>').join('');
   $('projects').innerHTML=rows.map(({p,i})=>{
     const why=reasons(p);
-    return '<tr data-selected="'+(selected===i)+'"><td><button class="project-link" aria-pressed="'+(selected===i)+'" data-project="'+i+'">'+p.name+'</button><span class="task-sub">'+p.stage+' · '+p.versions.length+' 版</span></td><td>'+lamp(light(p))+'<small class="task-sub">'+(p.prev?'上周'+p.prev:'无上周基线')+'</small></td><td><div class="chips">'+(why.length?why.map(x=>tag(x,'done')).join(''):tag('飞阅'))+'</div></td></tr>';
+    return '<tr data-selected="'+(selected===i)+'"><td><button class="project-link" aria-pressed="'+(selected===i)+'" data-project="'+i+'">'+p.name+'</button><span class="task-sub">'+p.stage+' · '+p.specialties.length+' 个专项</span></td><td>'+lamp(light(p))+'<small class="task-sub">'+(p.prev?'上周'+p.prev:'无上周基线')+'</small></td><td><div class="chips">'+(why.length?why.map(x=>tag(x,'done')).join(''):tag('飞阅'))+'</div></td></tr>';
   }).join('');
   overview();renderDetail();
 }
@@ -55,21 +56,24 @@ function fact(k,v){return v?'<p class="fact"><b>'+k+'：</b>'+esc(v)+'</p>':''}
 function evidence(title,body,open=false){return '<details '+(open?'open':'')+'><summary>'+esc(title)+'</summary>'+body+'</details>'}
 function renderDetail(){
   const p=active(),v=current(),why=reasons(p);
-  const req=v.requirements.map(r=>'<li>'+esc(r.id+' '+r.title+' · '+r.status+(r.versions.length>1?' · 跨版本':'') )+'</li>').join('');
+  const req=v.requirements.map(r=>'<li>'+esc(r.id+' '+r.title+' · '+r.status+(r.specialties.length>1?' · 跨专项':'')+(r.versions.length>1?' · 跨版本':'') )+'</li>').join('');
   const defect=v.defect?fact(v.defectId,v.defect)+fact('版本分支',v.branch)+fact('合入截止',v.ddl)+fact('实际记录',v.merged?v.mergeBranch+' · '+v.merged:'无合入记录')+fact('判断',mergeStatus(v,week)):'<p>本期无缺陷记录。</p>';
-  $('detail').innerHTML='<div class="panel-head"><div><h2>'+p.name+' · '+p.stage+'</h2><p>需求已验收 '+p.done+' / '+p.total+'（跨版去重） · '+(why.join('、')||'无汇报触发项')+'</p></div>'+lamp(light(p))+'</div>'+
-    '<div class="versions">'+p.versions.map((item,i)=>'<button data-version="'+i+'" aria-pressed="'+(version===i)+'">'+item.version+' · '+item.status+'</button>').join('')+'</div>'+
+  const topic=p.specialties.find(t=>t.name===v.topic);
+  const choices=p.specialties.map((t,i)=>'<button type="button" data-topic="'+i+'" aria-pressed="'+(t===topic)+'">'+esc(t.name)+' '+lamp(light(t))+'</button>').join('');
+  $('detail').innerHTML='<div class="panel-head"><div><h2>'+p.name+' · '+p.stage+'</h2><p>需求已验收 '+p.done+' / '+p.total+'（跨专项、跨版本去重） · '+(why.join('、')||'无汇报触发项')+'</p></div>'+lamp(light(p))+'</div>'+
+    '<div class="versions topics" role="group" aria-label="选择专项">'+choices+'</div>'+
+    '<div class="versions" role="group" aria-label="选择专项版本">'+topic.versions.map(item=>'<button data-version="'+p.versions.indexOf(item)+'" aria-pressed="'+(v===item)+'">'+item.version+' · '+item.status+'</button>').join('')+'</div>'+
     '<div class="content"><div class="version-status">'+lamp(v.prev||'无基线')+' → '+lamp(v.status)+'<span class="muted">'+esc(v.node)+'</span></div>'+
     fact('进展',v.progress)+fact('节点变化',v.change)+fact('影响',v.impact)+fact('行动',v.action)+fact('待决策',v.decision)+
     (v.issues.length?'<p class="notice">'+(pending(v)?'待核对':'已核对')+' · '+esc(v.issues.join('；'))+'。缺陷关闭不等于修复已进入验收包。</p>':'')+
     '<div class="evidence"><h3>查看汇总依据</h3>'+
     evidence(source(1)+' × '+source(3)+' · '+outcome(v),defect,!!pending(v))+
-    evidence(source(0)+' · '+v.done+' / '+v.total+' 条需求已验收',fact('归属','智能汽车 → '+p.name+' → '+v.version)+'<ul>'+req+'</ul>')+
+    evidence(source(0)+' · '+v.done+' / '+v.total+' 条需求已验收',fact('归属','智能汽车 → '+p.name+' → '+v.topic+' → '+v.version)+'<ul>'+req+'</ul>')+
     evidence(source(2)+' · 子项周报',fact('原文',v.report)+fact('亮点',v.highlight)+fact('关联需求',v.highlightRequirements.join('、')))+
     evidence(source(4)+' · 节点与版本',fact('节点',v.node)+fact('分支',v.branch)+fact('合入截止',v.ddl)+fact('统计截止',weeks[week].cutoff))+'</div>'+
     '<form id="checks" class="review-form"><h3>项目经理核对</h3><div class="fields">'+
     '<label>项目总灯<select name="override">'+['','正常','关注','风险','已完成'].map(x=>opt(x,x||'自动汇总',x===p.override)).join('')+'</select></label>'+
-    '<label>版本状态<select name="status">'+['正常','关注','风险','已完成'].map(x=>opt(x,x,x===v.status)).join('')+'</select></label>'+
+    '<label>专项版本状态<select name="status">'+['正常','关注','风险','已完成'].map(x=>opt(x,x,x===v.status)).join('')+'</select></label>'+
     (v.defect?'<label class="wide">缺陷归属 · '+v.defectId+'<select name="assigned">'+[['','按合入记录判断'],['none','仅计入车型，不计入版本'],['yes','已核对归入 '+v.version]].map(([k,t])=>opt(k,t,k===(v.assigned||''))).join('')+'</select></label>':'')+
     '<label class="wide">关键节点变化（无变化留空）<input name="change" type="text" value="'+esc(v.change)+'"></label>'+
     '<label class="wide">待负责人决策（已解决请清空）<textarea class="note" name="decision" rows="2">'+esc(v.decision)+'</textarea></label>'+
@@ -82,7 +86,13 @@ $('projects').onclick=e=>{
   selected=+row.querySelector('button').dataset.project;version=0;renderTable();
   if(matchMedia('(max-width:860px)').matches)$('detail').scrollIntoView({block:'start'});
 };
-$('detail').onclick=e=>{if(e.target.dataset.version){version=+e.target.dataset.version;renderDetail()}};
+$('detail').onclick=e=>{
+  const btn=e.target.closest('button[data-topic],button[data-version]');
+  if(!btn || btn.getAttribute('aria-pressed')==='true')return;
+  const p=active();
+  version=btn.hasAttribute('data-topic')?p.versions.indexOf(p.specialties[+btn.dataset.topic].versions[0]):+btn.dataset.version;
+  renderDetail();
+};
 $('detail').onsubmit=e=>{
   e.preventDefault();
   const data=Object.fromEntries(new FormData(e.target));
@@ -104,9 +114,11 @@ function report(){
   const lines=['# 多车型专项周报 ｜ '+periods[week]+'（模拟）',''];
   const links=[...$('reference-settings').querySelectorAll(':checked')].map(c=>c.value);
   if(links.length)lines.push('参考入口：'+links.join(' · ')+'（演示占位）','');
-  lines.push('## 一、项目组合总览','','| 车型专项 | 阶段及节点 | 状态变化 | 本周重点 |','| --- | --- | --- | --- |');
+  lines.push('## 一、项目组合总览','','| 车型 | 阶段及节点 | 状态变化 | 本周重点 |','| --- | --- | --- | --- |');
   for(const p of list()){
-    const cells=[p.name,p.stage+' · '+p.versions.map(v=>v.version+' '+v.node).join('；'),statusChange(p.prev,light(p)),p.versions.map(v=>v.change||decision(v)||v.progress).join('；')];
+    const key=p.versions.filter(v=>reasons(v).length);
+    if(!key.length)key.push(p.versions.find(v=>v.status===light(p))||p.versions[0]);
+    const cells=[p.name+' · '+p.specialties.length+' 个专项',p.stage+' · '+key.map(v=>v.version+' '+v.node).join('；'),statusChange(p.prev,light(p)),key.map(v=>v.topic+'：'+(v.change||decision(v)||v.progress)).join('；')];
     lines.push('| '+cells.map(s=>s.replaceAll('|','／').replace(/\s+/g,' ')).join(' | ')+' |');
   }
   for(const area of [1,2]){
@@ -116,16 +128,20 @@ function report(){
     for(const p of members){
       lines.push('### '+p.name+' · '+light(p)+(area===1?' ｜ '+reasons(p).join('、'):''),
         '需求已验收 '+p.done+'/'+p.total+'（去重后）');
-      for(const v of p.versions){
-        lines.push('- '+v.version+'（'+statusChange(v.prev,v.status)+'）：'+v.progress+' '+v.node+'。');
-        if(v.change)lines.push('  - 节点变化：'+v.change);
-        if(v.highlight)lines.push('  - 亮点：'+v.highlight);
-        if(v.defect)lines.push('  - '+v.defectId+' '+v.defect+'；'+outcome(v)+(pending(v)?'，待确认':'')+'。');
-        if(area===1){
-          lines.push('  - 影响：'+(v.impact||'待补充'),'  - 措施：'+(v.action||'待补充'));
-          if(decision(v))lines.push('  - 待决策：'+decision(v));
+      for(const topic of p.specialties){
+        lines.push('#### '+topic.name+' · '+light(topic));
+        for(const v of topic.versions){
+          lines.push('- '+v.version+'（'+statusChange(v.prev,v.status)+'）：'+v.progress+' '+v.node+'。');
+          if(v.change)lines.push('  - 节点变化：'+v.change);
+          if(v.highlight)lines.push('  - 亮点：'+v.highlight);
+          if(v.defect)lines.push('  - '+v.defectId+' '+v.defect+'；'+outcome(v)+(pending(v)?'，待确认':'')+'。');
+          if(area===1){
+            if(v.impact)lines.push('  - 影响：'+v.impact);
+            if(v.action)lines.push('  - 措施：'+v.action);
+            if(decision(v))lines.push('  - 待决策：'+decision(v));
+          }
+          if(note(v))lines.push('  - 项目经理补充：'+note(v));
         }
-        if(note(v))lines.push('  - 项目经理补充：'+note(v));
       }
       lines.push('');
     }

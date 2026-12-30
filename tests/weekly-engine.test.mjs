@@ -34,9 +34,34 @@ test('highlights and version overlap do not count twice', () => {
   const [a] = projects();
   assert.equal(a.versions[0].highlightRequirements.length, 3);
   assert.equal(a.versions[0].total + a.versions[1].total,17);
-  assert.equal(a.total,16);
-  assert.equal(a.done,12);
+  assert.equal(a.total,41);
+  assert.equal(a.done,30);
   assert.deepEqual(a.versions[0].requirements[0],a.versions[1].requirements[0]);
+});
+
+test('each vehicle groups three to five independent topics in both weeks', () => {
+  for (const week of [0,1]) {
+    const rows=projects(week);
+    assert.deepEqual(rows.map(p=>p.specialties.length),[5,3,4,5,3,4,3,5,4,3]);
+    for(const p of rows){
+      assert.equal(new Set(p.specialties.map(t=>t.name)).size,p.specialties.length);
+      for(const t of p.specialties){
+        assert.ok(t.versions.length);
+        assert.equal(new Set(t.versions.map(v=>v.version)).size,t.versions.length);
+        for(const v of t.versions){
+          assert.ok(v.topic===t.name && v.progress && v.node && v.total);
+          assert.ok(v.requirements.every(r=>r.specialties.includes(t.name)&&r.versions.includes(v.version)));
+        }
+      }
+      assert.equal(p.total,new Set(p.versions.flatMap(v=>v.requirements.map(r=>r.id))).size);
+    }
+    assert.deepEqual(rows[0].specialties[0].versions.map(v=>v.version),['V2.3','V2.4']);
+    const e=rows[4];
+    e.specialties[2].versions[0].status='风险';
+    assert.equal(light(e),'风险');
+    assert.equal(e.specialties[0].versions[0].status,'正常');
+    if(!week)assert.deepEqual(reasons(e),['状态变差']);
+  }
 });
 
 test('both cutoffs inclusive, wrong branch and unavailable evidence require review', () => {

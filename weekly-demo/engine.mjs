@@ -1,3 +1,5 @@
+import {extraTopics} from './samples.mjs';
+
 // All dates and records in this module are fabricated for the public demo.
 export const weeks = [
   {start:'2026-06-08', end:'2026-06-14', cutoff:'2026-06-14 23:59'},
@@ -129,7 +131,19 @@ export function projects(week = 0) {
     const code = String.fromCharCode(65 + index);
     const name = '车型' + code;
     const primary = vehicle.versions[0];
-    const versions = vehicle.versions.map((seed, vi) => {
+    const completed = primary.status === '已完成';
+    const additions = extraTopics[index].map(([topic, progress, node, action, total, done, priorDone]) => ({
+      topic, progress, node, action, total, done, priorDone, version:primary.version,
+      status:completed ? '已完成' : '正常', prev:completed ? '已完成' : '正常'
+    }));
+    if (code === 'A') additions.push({
+      topic:primary.topic, version:'V2.4', status:'正常', prev:'正常',
+      node:'6/22 功放标定复核', progress:'完成扬声器校准样本采集，下一版继续验证不同音量下的表现。',
+      action:'音频测试负责人复核三组标定参数。', total:4, done:2, priorDone:1
+    });
+    const seeds = [...vehicle.versions, ...additions];
+    const sharedSeeds = seeds.filter(seed => seed.shared);
+    const versions = seeds.map((seed, vi) => {
       const {topic, version} = seed;
       const requirements = Array.from({length:seed.total - Number(Boolean(seed.shared))}, (_, ri) => ({
         id:`REQ-${code}${vi + 1}-${String(ri + 1).padStart(2, '0')}`,
@@ -139,6 +153,7 @@ export function projects(week = 0) {
         space:'模拟需求空间',
         business:'智能汽车',
         project:name,
+        specialties:[topic],
         versions:[version]
       }));
       const items = [...requirements];
@@ -152,10 +167,12 @@ export function projects(week = 0) {
           space:'模拟需求空间',
           business:'智能汽车',
           project:name,
+          specialties:[primary.topic, topic],
           versions:[primary.version, version]
         });
-      } else if (vehicle.versions.some(other => other.shared)) {
-        items[0].versions.push(...vehicle.versions.filter(other => other.shared).map(other => other.version));
+      } else if (vi === 0 && sharedSeeds.length) {
+        items[0].specialties.push(...sharedSeeds.map(other => other.topic));
+        items[0].versions.push(...sharedSeeds.map(other => other.version));
       }
       const highlightRequirements = highlight ? items.slice(0, 3).map(row => row.id) : [];
       const deduped = unique(highlight ? [...items, ...items.slice(0, 3)] : items);
@@ -164,7 +181,7 @@ export function projects(week = 0) {
       const merged = week ? '' : seed.merged ?? '';
       const mergeBranch = merged ? seed.mergeBranch ?? branch : '';
       const v = {
-        version, prev:week ? '' : seed.prev, status:week ? seed.prev : seed.status,
+        topic, version, prev:week ? '' : seed.prev, status:week ? seed.prev : seed.status,
         node:week ? seed.priorNode ?? seed.node : seed.node, change:week ? '' : seed.change ?? '',
         decision:week ? '' : seed.decision ?? '',
         progress:week ? `${topic}截至本周完成 ${countDone(deduped)} 条需求验收，继续跟进下一个节点。` : seed.progress,
@@ -179,7 +196,13 @@ export function projects(week = 0) {
       return v;
     });
     const records = unique(versions.flatMap(v => v.requirements));
-    const project = {name, stage:vehicle.stage, versions, override:'', total:records.length, done:countDone(records)};
+    const byTopic = new Map();
+    for (const v of versions) {
+      if (!byTopic.has(v.topic)) byTopic.set(v.topic, {name:v.topic, versions:[]});
+      byTopic.get(v.topic).versions.push(v);
+    }
+    const specialties = [...byTopic.values()];
+    const project = {name, stage:vehicle.stage, specialties, versions, override:'', total:records.length, done:countDone(records)};
     project.status = light(project);
     project.prev = week ? '' : light(project, 'prev');
     return project;
