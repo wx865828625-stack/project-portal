@@ -6,7 +6,7 @@ import {buildReport, renderPreview} from '../weekly-demo/report.mjs';
 const header = ['车型/项目','健康度','当前阶段/关键节点','本周状态变化','本周重点汇报'];
 const cells = line => line.trim().slice(1,-1).split('|').map(cell=>cell.trim());
 function overview(rows, week=0) {
-  const table = buildReport(rows,week).split('\n').filter(line=>line.startsWith('|')).map(cells);
+  const table = buildReport(rows,week).split('## 一、项目组合总览').at(-1).split('\n').filter(line=>line.startsWith('|')).map(cells);
   assert.deepEqual(table[0].map(cell=>cell.replace(/\s/g,'')),header);
   const records=table.slice(2,2+rows.length);
   for(const p of rows){
@@ -37,7 +37,9 @@ test('preview retains five-column overview, three-column details and all special
     const html=renderPreview(buildReport(rows,week));
     const widths=[...html.matchAll(/<table\b[^>]*>[^]*?<tr\b[^>]*>([^]*?)<\/tr>/gi)]
       .map(match=>match[1].match(/<th\b/gi)?.length);
-    assert.equal(widths[0],5);
+    assert.equal(widths[0],7);
+    assert.match(html,/<table class="portfolio-table"><thead><tr>(?:<th [^>]+>[^<]+<\/th>){5}<\/tr>/);
+    assert.equal((html.match(/class="detail-table"/g)??[]).length,10);
     assert.ok(widths.includes(3));
     for(const p of rows){
       assert.ok(html.includes(p.name));

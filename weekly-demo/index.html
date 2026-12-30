@@ -32,7 +32,7 @@
       <div class="panel">
         <div class="panel-head"><div><h2 id="source-title">数据来源与模板</h2><p>此页只切换模拟来源和字段说明，不读取真实系统。</p></div></div>
         <div class="sources-grid" id="source-settings"></div>
-        <div class="template"><h3>置顶参考入口</h3><p class="muted">选择哪些参考项放在草稿开头。演示只保留参考项名称，不包含真实链接。</p>
+        <div class="template"><h3>周报置顶栏目</h3><p class="muted">按模板顺序生成以下栏目，可取消不需要的部分。日历、评审和风险数据来自模拟台账。</p>
           <div id="reference-settings"></div>
         </div>
         <div class="panel-foot"><button type="button" class="primary" id="to-review">去核对材料 →</button></div>
@@ -54,8 +54,8 @@
     </section>
     <section id="draft" aria-labelledby="draft-title" hidden>
       <div class="panel">
-        <div class="panel-head"><div><h2 id="draft-title">负责人周报</h2><p>先看本周变化与待决策事项，再按车型核对专项。切换到编辑后，手动修改会同步到预览。</p></div></div>
-        <p class="notice" id="stale" hidden>来源设置或核对结果有变化。旧稿保留，点击「重新生成」可更新。</p>
+        <div class="panel-head"><div><h2 id="draft-title">负责人周报</h2><p>先看置顶计划与风险，再按周次查看项目组合、汇报区和飞阅区。点击下方目录可直接跳转。</p></div></div>
+        <p class="notice" id="stale" hidden>材料或上周核定结果有变化。已保留手改内容，点击「重新生成」可更新。</p>
         <div class="editor-actions">
           <div class="draft-modes" role="group" aria-label="周报视图">
             <button type="button" id="preview-mode" aria-controls="preview" aria-pressed="true">成稿预览</button>

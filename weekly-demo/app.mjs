@@ -1,5 +1,5 @@
-import {weeks,projects,light,reasons,mergeStatus} from './engine.mjs';
-import {buildReport,renderPreview} from './report.mjs';
+import {weeks,projects,syncBaseline,light,reasons,mergeStatus} from './engine.mjs';
+import {buildReport,renderPreview,pinnedSections} from './report.mjs';
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opt = (value,text,chosen) => '<option value="'+esc(value)+'" '+(chosen?'selected':'')+'>'+esc(text)+'</option>';
@@ -12,7 +12,7 @@ const profiles=[
   ['代码合入',['GitLab','GitHub','CSV'],['关联缺陷、目标分支、合入时间','关联事项、目标分支、合并时间','缺陷编号、分支、合入时间']],
   ['版本计划',['版本台账','CSV'],['版本、目标分支、合入截止、关键节点、决策项','版本号、分支、截止时间、节点、待决策事项']]
 ];
-const refs=['计划全览','验收安排','风险台账'];
+const refs=pinnedSections;
 $('source-settings').innerHTML=profiles.map(([key,names,fields],i)=>'<div class="source-card"><label>'+key+' · 模拟来源<select id="source'+i+'">'+names.map((n,k)=>opt(k,n)).join('')+'</select></label><p id="mapping'+i+'">'+fields[0]+'</p></div>').join('');
 $('reference-settings').innerHTML=refs.map(x=>'<label><input type="checkbox" checked value="'+x+'">'+x+'</label>').join('');
 const source=i=>profiles[i][1][$('source'+i).selectedIndex];
@@ -28,17 +28,23 @@ const list=()=>state().list;
 const active=()=>list()[selected];
 const current=()=>active().versions[version];
 const note=v=>v.note?.trim()||'';
-const pending=v=>v.issues.length&&!v.confirmed;
+const pending=v=>v.defect&&!v.confirmed;
 const outcome=v=>v.assigned==='none'?'仅项目层':v.assigned==='yes'?'经核对归入版本':mergeStatus(v,week);
-function changed(){
-  if(state().draft!==null)state().stale=true;
+function changed(settings=false){
+  if(week===1 && !settings)syncBaseline(groups[0].list,groups[1].list);
+  for(const [i,g] of groups.entries()){
+    if(!settings && i>week)continue;
+    if(g.draft===null)continue;
+    if(g.edited)g.stale=true;
+    else g.draft=null;
+  }
   $('copy-status').textContent='';
 }
 function overview(){
   const n=list().filter(p=>lane(p)===1).length;
   const issues=list().flatMap(p=>p.versions).filter(pending).length;
   const count=list().reduce((sum,p)=>sum+p.specialties.length,0);
-  $('metrics').innerHTML=[[list().length,'车型 · '+count+' 个专项'],[n,'会上汇报'],[list().length-n,'自行飞阅'],[issues,'合入待核对']].map(([n,t])=>'<div class="metric"><strong>'+n+'</strong><span>'+t+'</span></div>').join('');
+  $('metrics').innerHTML=[[list().length,'车型 · '+count+' 个专项'],[n,'会上汇报'],[list().length-n,'自行飞阅'],[issues,'缺陷待核对']].map(([n,t])=>'<div class="metric"><strong>'+n+'</strong><span>'+t+'</span></div>').join('');
 }
 function renderTable(){
   const rows=list().map((p,i)=>({p,i})).filter(({p})=>!filter||lane(p)===filter);
@@ -64,7 +70,7 @@ function renderDetail(){
     '<div class="versions" role="group" aria-label="选择专项版本">'+topic.versions.map(item=>'<button data-version="'+p.versions.indexOf(item)+'" aria-pressed="'+(v===item)+'">'+item.version+' · '+item.status+'</button>').join('')+'</div>'+
     '<div class="content"><div class="version-status">'+lamp(v.prev||'无基线')+' → '+lamp(v.status)+'<span class="muted">'+esc(v.node)+'</span></div>'+
     fact('进展',v.progress)+fact('节点变化',v.change)+fact('影响',v.impact)+fact('行动',v.action)+fact('待决策',v.decision)+
-    (v.issues.length?'<p class="notice">'+(pending(v)?'待核对':'已核对')+' · '+esc(v.issues.join('；'))+'。缺陷关闭不等于修复已进入验收包。</p>':'')+
+    (v.defect?'<p class="notice">'+(pending(v)?'待核对':'已核对')+' · '+esc(outcome(v))+'。缺陷关闭不等于修复已进入验收包。</p>':'')+
     '<div class="evidence"><h3>查看汇总依据</h3>'+
     evidence(source(1)+' × '+source(3)+' · '+outcome(v),defect,!!pending(v))+
     evidence(source(0)+' · '+v.done+' / '+v.total+' 条需求已验收',fact('归属','智能汽车 → '+p.name+' → '+v.topic+' → '+v.version)+'<ul>'+req+'</ul>')+
@@ -76,6 +82,9 @@ function renderDetail(){
     (v.defect?'<label class="wide">缺陷归属 · '+v.defectId+'<select name="assigned">'+[['','按合入记录判断'],['none','仅计入车型，不计入版本'],['yes','已核对归入 '+v.version]].map(([k,t])=>opt(k,t,k===(v.assigned||''))).join('')+'</select></label>':'')+
     '<label class="wide">关键节点变化（无变化留空）<input name="change" type="text" value="'+esc(v.change)+'"></label>'+
     '<label class="wide">待负责人决策（已解决请清空）<textarea class="note" name="decision" rows="2">'+esc(v.decision)+'</textarea></label>'+
+    '<label>风险责任人 / 团队<input name="owner" type="text" placeholder="待补充" value="'+esc(v.owner)+'"></label>'+
+    '<label>风险关闭期限<input name="due" type="date" value="'+esc(v.due)+'"></label>'+
+    '<label class="wide">跟进措施<textarea name="action" rows="2">'+esc(v.action)+'</textarea></label>'+
     '<label class="wide">补充说明 / 核对依据<textarea name="note" class="note" rows="2" placeholder="补充影响、措施、责任人和时间">'+esc(note(v))+'</textarea></label></div>'+
     '<button class="secondary">保存核对并重新分区</button> <span role="status" id="saved"></span></form></div>';
 }
@@ -98,7 +107,7 @@ $('detail').onsubmit=e=>{
   if(data.assigned&&!data.note.trim()){$('saved').textContent='请填写人工归属依据。';return}
   const p=active(),v=current();
   p.override=data.override;
-  for(const k of ['status','change','decision','note','assigned'])v[k]=(data[k]||'').trim();
+  for(const k of ['status','change','decision','note','assigned','owner','due','action'])v[k]=(data[k]||'').trim();
   v.confirmed=!!data.assigned;
   changed();filter=0;renderTable();
   $('saved').textContent='已保存 · '+lanes[lane(p)];
@@ -106,12 +115,12 @@ $('detail').onsubmit=e=>{
 $('source-settings').onchange=e=>{
   const i=Number(e.target.id.slice(6));
   $('mapping'+i).textContent=profiles[i][2][e.target.selectedIndex];
-  changed();renderDetail();
+  changed(true);renderDetail();
 };
-$('reference-settings').onchange=changed;
+$('reference-settings').onchange=()=>changed(true);
 function report(){
   const refs=[...$('reference-settings').querySelectorAll(':checked')].map(c=>c.value);
-  return buildReport(list(),week,refs);
+  return buildReport(list(),week,refs,{previous:groups[week+1]?.list,sources:profiles.map((_,i)=>source(i))});
 }
 function syncExpansion(){
   const folds=[...$('preview').querySelectorAll('details')];
@@ -130,6 +139,20 @@ function draftMode(editing){
 }
 $('preview-mode').onclick=()=>draftMode(false);
 $('edit-mode').onclick=()=>{draftMode(true);$('output').focus()};
+$('preview').addEventListener('click',e=>{
+  const link=e.target.closest('a[href^="#weekly-"]');
+  if(!link)return;
+  e.preventDefault();
+  const archive=link.hash.match(/^#weekly-archive-(\d+)$/);
+  if(archive && weeks[+archive[1]]){
+    $('week').value=archive[1];
+    $('week').onchange();
+    $('preview').scrollIntoView({block:'start'});
+    return;
+  }
+  const target=document.getElementById(link.hash.slice(1));
+  if(target && $('preview').contains(target))target.scrollIntoView({block:'start'});
+});
 $('preview').addEventListener('toggle',syncExpansion,true);
 $('expand-all').onclick=()=>{
   const folds=[...$('preview').querySelectorAll('details')];
@@ -168,6 +191,7 @@ $('copy').onclick=async()=>{
     const text=$('output').value;
     if(!$('preview').hidden && window.ClipboardItem && navigator.clipboard?.write){
       const doc=$('preview').cloneNode(true);
+      for(const shortcut of doc.querySelectorAll('a'))shortcut.replaceWith(shortcut.textContent);
       for(const fold of doc.querySelectorAll('details'))fold.replaceWith(fold.querySelector('ul'));
       await navigator.clipboard.write([new ClipboardItem({
         'text/html':new Blob([doc.innerHTML],{type:'text/html'}),

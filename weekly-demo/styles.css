@@ -43,10 +43,10 @@
 #preview .report-scroll>table :is(th,td):last-child{border-inline-end:0}
 #preview .report-scroll>table tbody tr:last-child :is(th,td){border-block-end:0}
 #preview .report-scroll>table thead th{font-size:.82rem;font-weight:750;background:#eff4fb;color:#30517f}
-#preview .report-scroll>table:not(.detail-table) thead th:nth-child(1){width:13%}
-#preview .report-scroll>table:not(.detail-table) thead th:nth-child(2){width:10%}
-#preview .report-scroll>table:not(.detail-table) thead th:nth-child(3){width:21%}
-#preview .report-scroll>table:not(.detail-table) thead th:nth-child(5){width:16%}
+#preview .report-scroll>table.portfolio-table thead th:nth-child(1){width:13%}
+#preview .report-scroll>table.portfolio-table thead th:nth-child(2){width:10%}
+#preview .report-scroll>table.portfolio-table thead th:nth-child(3){width:21%}
+#preview .report-scroll>table.portfolio-table thead th:nth-child(5){width:16%}
 #preview .report-scroll>table:not(.detail-table) tbody tr:nth-child(even){background:#fafcff}
 #preview :is(.pill,.meeting-flag){display:inline-flex;max-inline-size:100%;white-space:normal;line-height:1.4}
 #preview .meeting-flag{align-items:center;border-radius:5px;background:#edf1f8;color:#394c68;font-size:.78rem;font-weight:700;padding:3px 7px}
@@ -64,4 +64,33 @@
   #draft .editor-actions{margin-inline:10px}
   #preview .report-scroll>table :is(th,td){padding:8px 9px}
   #preview .report-scroll>table.detail-table{min-inline-size:430px}
+}
+
+/* The pinned reference pages read independently from the weekly tables. */
+.fields input[type=date]{font:inherit;min-width:0;width:100%;background:white;border:1px solid #aab9cd;border-radius:7px;padding:7px}
+#preview .reference-line,#preview .week-info{font-size:.9rem;margin:0;padding:6px 15px;border-left:3px solid #7297cf;background:#f1f6fc}
+#preview .reference-line:first-child,#preview h1+.week-info{border-radius:0 8px 0 0;padding-top:12px}
+#preview .reference-line:has(+h1),#preview .week-info:has(+h2){border-radius:0 0 8px 0;padding-bottom:12px}
+#preview .reference-line a{color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#preview :is(h1,h2){scroll-margin-top:12px}
+#preview h1:not(:first-child){margin-top:32px;border-top:1px solid var(--line);padding-top:22px}
+#preview .reference-line+h1{margin-top:22px;padding-top:0;border:0;font-size:1.65rem}
+#preview .risk-summary{padding:8px 12px;background:#fff5e7;border-left:3px solid #db8b28;font-weight:700;margin:0;color:#793d12}
+#preview .risk-summary+.risk-summary{margin-bottom:12px;padding-top:0}
+#preview .report-scroll>table.pin-table{table-layout:auto;min-inline-size:580px;font-size:.87rem;font-variant-numeric:tabular-nums}
+#preview .report-scroll>table.pin-table :is(th,td){padding:7px 10px;vertical-align:middle}
+#preview .pin-table tbody :is(td:first-child,td:nth-child(2)),#preview .pin-table thead th{white-space:nowrap!important}
+#preview .pin-table tbody td:first-child{color:var(--navy)}
+#preview .pin-table tbody tr:hover{background:#eff6ff}
+#preview .pin-table .pill{display:inline-flex}
+#preview .report-scroll>table.pin-table tbody td:first-child{position:sticky;left:0;background:#f6f9fe}
+@media(max-width:550px){
+  #preview .reference-line,#preview .week-info{font-size:.82rem;padding-inline:9px}
+  #preview .report-scroll>table.pin-table{min-inline-size:490px}
+  #preview .pin-table .pill{display:flex;width:fit-content;margin-top:3px}
+  #preview .report-scroll>table.pin-table :is(th,td){padding:7px}
+}
+@media print{
+  #preview .report-scroll>table.pin-table{min-inline-size:0;font-size:8pt}
+  #preview .pin-table tbody td{white-space:normal!important}
 }

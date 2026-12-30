@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {projects, light, reasons, mergeStatus} from '../weekly-demo/engine.mjs';
+import {projects, light, reasons, mergeStatus, syncBaseline, versionTotals} from '../weekly-demo/engine.mjs';
 
 test('ten fictional vehicles; three solo conditions, one combined, six quiet', () => {
   const rows = projects();
@@ -37,6 +37,46 @@ test('highlights and version overlap do not count twice', () => {
   assert.equal(a.total,41);
   assert.equal(a.done,30);
   assert.deepEqual(a.versions[0].requirements[0],a.versions[1].requirements[0]);
+});
+
+test('rechecking last week updates vehicle and specialty baselines by name, topic and version', () => {
+  const rows = projects(), prior = projects(1);
+  const d = rows[3], earlierD = prior[3];
+  earlierD.versions[0].status = '关注';
+  prior[0].versions[0].status = '关注';
+  prior[4].override = '风险';
+  prior.reverse();
+  for (const p of prior) p.versions.reverse();
+  syncBaseline(rows, prior);
+  assert.equal(d.versions[0].prev, '关注');
+  assert.equal(d.lastWeekDone, earlierD.done);
+  assert.equal(light(d,'prev'), '关注');
+  assert.deepEqual(reasons(d), []);
+  assert.equal(rows[0].versions[0].prev, '关注');
+  assert.equal(rows[0].versions.at(-1).prev, '正常');
+  assert.deepEqual(reasons(rows[0]), ['待决策']);
+  assert.equal(light(rows[4], 'prev'), '风险');
+  assert.equal(rows[4].versions[0].prev, '正常');
+  earlierD.versions.find(v => v.topic === '辅助泊车').status = '正常';
+  syncBaseline(rows, prior);
+  assert.deepEqual(reasons(d), ['状态变差']);
+  syncBaseline(rows, []);
+  assert.equal(d.lastWeekDone, null);
+  assert.equal(light(d, 'prev'), '待确认');
+  assert.equal(d.versions[0].prev, '');
+  assert.deepEqual(reasons(d), []);
+  assert.equal(light(d), '关注');
+});
+
+test('vehicle version acceptance totals include every topic but not duplicate demand rows', () => {
+  const [a,b] = projects();
+  assert.deepEqual(versionTotals(b), [{version:'V1.8',done:16,total:20}]);
+  const original = versionTotals(a);
+  assert.deepEqual(original, [{version:'V2.3',done:26,total:33},{version:'V2.4',done:5,total:9}]);
+  a.versions[2].requirements.push(a.versions[0].requirements[0]);
+  assert.deepEqual(versionTotals(a), original);
+  assert.equal(a.done, 30);
+  assert.equal(a.total, 41);
 });
 
 test('each vehicle groups three to five independent topics in both weeks', () => {
