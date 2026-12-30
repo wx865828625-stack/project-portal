@@ -31,12 +31,24 @@ test('each development card opens its own public experience, not a private proje
   const list = section.match(/<ul class="development-list">([\s\S]*?)<\/ul>/)?.[1];
   assert.ok(list);
   const cards = [...list.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, card]) => card);
-  assert.deepEqual(cards.map(card => card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1]), ['NEXUS · 项目监控中心', 'AI 项目管理体系设计']);
+  assert.deepEqual(cards.map(card => card.match(/<h3\b[^>]*>([^<]+)<\/h3>/)?.[1]), ['NEXUS · 项目监控中心', 'AI 项目管理体系设计', '周报助手 · 多车型专项周报']);
   for (const card of cards) assert.match(card, /<span class="badge badge-development">开发中<\/span>/);
   assert.match(cards[0], /<a\b[^>]*\bhref="https:\/\/wx865828625-stack\.github\.io\/project-portal\/nexus-demo\/"[^>]*>\s*体验看板(?:\s*↗)?\s*<\/a>/);
   assert.match(cards[1], /<a\b[^>]*\bhref="https:\/\/wx865828625-stack\.github\.io\/project-portal\/design-demo\/"[^>]*>\s*体验设计(?:\s*↗)?\s*<\/a>/);
-  assert.equal((section.match(/<a\b/gi) || []).length, 2);
+  assert.match(cards[2], /<a\b[^>]*\bhref="\.\/weekly-demo\/"[^>]*>\s*体验周报(?:\s*↗)?\s*<\/a>/);
+  assert.equal((section.match(/<a\b/gi) || []).length, 3);
   assert.doesNotMatch(section, /<(?:button|input|img|script|form|iframe)\b|\b(?:src|on\w+)\s*=/i);
+});
+
+test('the weekly-report demo ships only its self-contained simulated experience', () => {
+  const files = ['index.html', 'styles.css', 'app.mjs', 'engine.mjs'];
+  const workflow = readFileSync(new URL('.github/workflows/pages.yml', root), 'utf8');
+  const copy = workflow.match(/^\s*cp (weekly-demo\/[^\n]+) _site\/weekly-demo\/\s*$/m)?.[1];
+  assert.equal(copy, files.map(file => `weekly-demo/${file}`).join(' '));
+  for (const file of files) {
+    const contents = readFileSync(new URL(`weekly-demo/${file}`, root), 'utf8');
+    assert.doesNotMatch(contents, /https?:\/\/[^\s'"<>]*(?:feishu\.cn|larksuite\.com|xiaomi\.com|mioffice\.cn|atlassian\.net)/i, file);
+  }
 });
 
 test('development is the final content section after Feishu practices', () => {

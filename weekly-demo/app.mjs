@@ -1,0 +1,171 @@
+import {weeks,projects,light,reasons,mergeStatus} from './engine.mjs';
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt = (value,text,chosen) => '<option value="'+esc(value)+'" '+(chosen?'selected':'')+'>'+esc(text)+'</option>';
+const periods = weeks.map(w=>w.start.replaceAll('-','/')+' – '+w.end.slice(5).replace('-','/'));
+$('week').innerHTML=periods.map((w,i)=>opt(i,w)).join('');
+const profiles=[
+  ['需求',['Meego','Jira','CSV'],['所属业务、所属项目、目标交付版本、需求编号、验收状态','业务域、项目、修复版本、事项键、验收状态','业务、项目、版本、需求编号、状态']],
+  ['缺陷',['Jira','Meego','CSV'],['项目、业务、缺陷键、解决状态','所属项目、所属业务、缺陷编号、状态','项目、业务、编号、状态']],
+  ['子项周报',['飞书文档','Markdown','文本'],['子项标题、版本、本周进展、风险、措施','标题、版本、进展段、风险段、措施段','子项、版本、进展、风险、措施']],
+  ['代码合入',['GitLab','GitHub','CSV'],['关联缺陷、目标分支、合入时间','关联事项、目标分支、合并时间','缺陷编号、分支、合入时间']],
+  ['版本计划',['版本台账','CSV'],['版本、目标分支、合入截止、关键节点、决策项','版本号、分支、截止时间、节点、待决策事项']]
+];
+const refs=['计划全览','验收安排','风险台账'];
+$('source-settings').innerHTML=profiles.map(([key,names,fields],i)=>'<div class="source-card"><label>'+key+' · 模拟来源<select id="source'+i+'">'+names.map((n,k)=>opt(k,n)).join('')+'</select></label><p id="mapping'+i+'">'+fields[0]+'</p></div>').join('');
+$('reference-settings').innerHTML=refs.map(x=>'<label><input type="checkbox" checked value="'+x+'">'+x+'</label>').join('');
+const source=i=>profiles[i][1][$('source'+i).selectedIndex];
+const lanes=['全部','汇报区','飞阅区'];
+const lane=p=>reasons(p).length?1:2;
+const colors={'正常':'green','关注':'amber','风险':'red','已完成':'done'};
+const tag=(t,c='')=>'<span class="pill '+c+'">'+esc(t)+'</span>';
+const lamp=s=>tag(s,colors[s]||'');
+const groups=weeks.map((_,i)=>({list:projects(i),draft:null,edited:false,stale:false}));
+let week=0,selected=0,version=0,filter=0,tab='review';
+const state=()=>groups[week];
+const list=()=>state().list;
+const active=()=>list()[selected];
+const current=()=>active().versions[version];
+const note=v=>v.note?.trim()||'';
+const pending=v=>v.issues.length&&!v.confirmed;
+const decision=v=>v.decision?.trim();
+const statusChange=(a,b)=>(a||'无基线')+' → '+b;
+const outcome=v=>v.assigned==='none'?'仅项目层':v.assigned==='yes'?'经核对归入版本':mergeStatus(v,week);
+function changed(){
+  if(state().draft!==null)state().stale=true;
+  $('copy-status').textContent='';
+}
+function overview(){
+  const n=list().filter(p=>lane(p)===1).length;
+  const issues=list().flatMap(p=>p.versions).filter(pending).length;
+  $('metrics').innerHTML=[[list().length,'车型专项'],[n,'会上汇报'],[list().length-n,'自行飞阅'],[issues,'合入待核对']].map(([n,t])=>'<div class="metric"><strong>'+n+'</strong><span>'+t+'</span></div>').join('');
+}
+function renderTable(){
+  const rows=list().map((p,i)=>({p,i})).filter(({p})=>!filter||lane(p)===filter);
+  if(!rows.length){filter=0;return renderTable()}
+  if(!rows.some(r=>r.i===selected)){selected=rows[0].i;version=0}
+  $('filters').innerHTML=lanes.map((f,i)=>'<button data-filter="'+i+'" aria-pressed="'+(filter===i)+'">'+f+' '+list().filter(p=>!i||lane(p)===i).length+'</button>').join('');
+  $('projects').innerHTML=rows.map(({p,i})=>{
+    const why=reasons(p);
+    return '<tr data-selected="'+(selected===i)+'"><td><button class="project-link" aria-pressed="'+(selected===i)+'" data-project="'+i+'">'+p.name+'</button><span class="task-sub">'+p.stage+' · '+p.versions.length+' 版</span></td><td>'+lamp(light(p))+'<small class="task-sub">'+(p.prev?'上周'+p.prev:'无上周基线')+'</small></td><td><div class="chips">'+(why.length?why.map(x=>tag(x,'done')).join(''):tag('飞阅'))+'</div></td></tr>';
+  }).join('');
+  overview();renderDetail();
+}
+function fact(k,v){return v?'<p class="fact"><b>'+k+'：</b>'+esc(v)+'</p>':''}
+function evidence(title,body,open=false){return '<details '+(open?'open':'')+'><summary>'+esc(title)+'</summary>'+body+'</details>'}
+function renderDetail(){
+  const p=active(),v=current(),why=reasons(p);
+  const req=v.requirements.map(r=>'<li>'+esc(r.id+' '+r.title+' · '+r.status+(r.versions.length>1?' · 跨版本':'') )+'</li>').join('');
+  const defect=v.defect?fact(v.defectId,v.defect)+fact('版本分支',v.branch)+fact('合入截止',v.ddl)+fact('实际记录',v.merged?v.mergeBranch+' · '+v.merged:'无合入记录')+fact('判断',mergeStatus(v,week)):'<p>本期无缺陷记录。</p>';
+  $('detail').innerHTML='<div class="panel-head"><div><h2>'+p.name+' · '+p.stage+'</h2><p>需求已验收 '+p.done+' / '+p.total+'（跨版去重） · '+(why.join('、')||'无汇报触发项')+'</p></div>'+lamp(light(p))+'</div>'+
+    '<div class="versions">'+p.versions.map((item,i)=>'<button data-version="'+i+'" aria-pressed="'+(version===i)+'">'+item.version+' · '+item.status+'</button>').join('')+'</div>'+
+    '<div class="content"><div class="version-status">'+lamp(v.prev||'无基线')+' → '+lamp(v.status)+'<span class="muted">'+esc(v.node)+'</span></div>'+
+    fact('进展',v.progress)+fact('节点变化',v.change)+fact('影响',v.impact)+fact('行动',v.action)+fact('待决策',v.decision)+
+    (v.issues.length?'<p class="notice">'+(pending(v)?'待核对':'已核对')+' · '+esc(v.issues.join('；'))+'。缺陷关闭不等于修复已进入验收包。</p>':'')+
+    '<div class="evidence"><h3>查看汇总依据</h3>'+
+    evidence(source(1)+' × '+source(3)+' · '+outcome(v),defect,!!pending(v))+
+    evidence(source(0)+' · '+v.done+' / '+v.total+' 条需求已验收',fact('归属','智能汽车 → '+p.name+' → '+v.version)+'<ul>'+req+'</ul>')+
+    evidence(source(2)+' · 子项周报',fact('原文',v.report)+fact('亮点',v.highlight)+fact('关联需求',v.highlightRequirements.join('、')))+
+    evidence(source(4)+' · 节点与版本',fact('节点',v.node)+fact('分支',v.branch)+fact('合入截止',v.ddl)+fact('统计截止',weeks[week].cutoff))+'</div>'+
+    '<form id="checks" class="review-form"><h3>项目经理核对</h3><div class="fields">'+
+    '<label>项目总灯<select name="override">'+['','正常','关注','风险','已完成'].map(x=>opt(x,x||'自动汇总',x===p.override)).join('')+'</select></label>'+
+    '<label>版本状态<select name="status">'+['正常','关注','风险','已完成'].map(x=>opt(x,x,x===v.status)).join('')+'</select></label>'+
+    (v.defect?'<label class="wide">缺陷归属 · '+v.defectId+'<select name="assigned">'+[['','按合入记录判断'],['none','仅计入车型，不计入版本'],['yes','已核对归入 '+v.version]].map(([k,t])=>opt(k,t,k===(v.assigned||''))).join('')+'</select></label>':'')+
+    '<label class="wide">关键节点变化（无变化留空）<input name="change" type="text" value="'+esc(v.change)+'"></label>'+
+    '<label class="wide">待负责人决策（已解决请清空）<textarea class="note" name="decision" rows="2">'+esc(v.decision)+'</textarea></label>'+
+    '<label class="wide">补充说明 / 核对依据<textarea name="note" class="note" rows="2" placeholder="补充影响、措施、责任人和时间">'+esc(note(v))+'</textarea></label></div>'+
+    '<button class="secondary">保存核对并重新分区</button> <span role="status" id="saved"></span></form></div>';
+}
+$('filters').onclick=e=>{if(e.target.dataset.filter){filter=+e.target.dataset.filter;renderTable()}};
+$('projects').onclick=e=>{
+  const row=e.target.closest('tr');if(!row)return;
+  selected=+row.querySelector('button').dataset.project;version=0;renderTable();
+  if(matchMedia('(max-width:860px)').matches)$('detail').scrollIntoView({block:'start'});
+};
+$('detail').onclick=e=>{if(e.target.dataset.version){version=+e.target.dataset.version;renderDetail()}};
+$('detail').onsubmit=e=>{
+  e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target));
+  if(data.assigned&&!data.note.trim()){$('saved').textContent='请填写人工归属依据。';return}
+  const p=active(),v=current();
+  p.override=data.override;
+  for(const k of ['status','change','decision','note','assigned'])v[k]=(data[k]||'').trim();
+  v.confirmed=!!data.assigned;
+  changed();filter=0;renderTable();
+  $('saved').textContent='已保存 · '+lanes[lane(p)];
+};
+$('source-settings').onchange=e=>{
+  const i=Number(e.target.id.slice(6));
+  $('mapping'+i).textContent=profiles[i][2][e.target.selectedIndex];
+  changed();renderDetail();
+};
+$('reference-settings').onchange=changed;
+function report(){
+  const lines=['# 多车型专项周报 ｜ '+periods[week]+'（模拟）',''];
+  const links=[...$('reference-settings').querySelectorAll(':checked')].map(c=>c.value);
+  if(links.length)lines.push('参考入口：'+links.join(' · ')+'（演示占位）','');
+  lines.push('## 一、项目组合总览','','| 车型专项 | 阶段及节点 | 状态变化 | 本周重点 |','| --- | --- | --- | --- |');
+  for(const p of list()){
+    const cells=[p.name,p.stage+' · '+p.versions.map(v=>v.version+' '+v.node).join('；'),statusChange(p.prev,light(p)),p.versions.map(v=>v.change||decision(v)||v.progress).join('；')];
+    lines.push('| '+cells.map(s=>s.replaceAll('|','／').replace(/\s+/g,' ')).join(' | ')+' |');
+  }
+  for(const area of [1,2]){
+    lines.push('',area===1?'## 二、项目汇报区':'## 三、项目飞阅区','');
+    const members=list().filter(p=>lane(p)===area);
+    if(!members.length)lines.push('本周无项目。');
+    for(const p of members){
+      lines.push('### '+p.name+' · '+light(p)+(area===1?' ｜ '+reasons(p).join('、'):''),
+        '需求已验收 '+p.done+'/'+p.total+'（去重后）');
+      for(const v of p.versions){
+        lines.push('- '+v.version+'（'+statusChange(v.prev,v.status)+'）：'+v.progress+' '+v.node+'。');
+        if(v.change)lines.push('  - 节点变化：'+v.change);
+        if(v.highlight)lines.push('  - 亮点：'+v.highlight);
+        if(v.defect)lines.push('  - '+v.defectId+' '+v.defect+'；'+outcome(v)+(pending(v)?'，待确认':'')+'。');
+        if(area===1){
+          lines.push('  - 影响：'+(v.impact||'待补充'),'  - 措施：'+(v.action||'待补充'));
+          if(decision(v))lines.push('  - 待决策：'+decision(v));
+        }
+        if(note(v))lines.push('  - 项目经理补充：'+note(v));
+      }
+      lines.push('');
+    }
+  }
+  return lines.join('\n');
+}
+function show(next){
+  tab=next;
+  for(const [id,page] of [['source','sources'],['review','review'],['draft','draft']]){
+    $(page).hidden=id!==next;
+    if(id===next)$('step-'+id).setAttribute('aria-current','step');
+    else $('step-'+id).removeAttribute('aria-current');
+  }
+  if(next==='draft'){
+    const g=state();
+    if(g.draft===null)g.draft=report();
+    $('output').value=g.draft;$('stale').hidden=!g.stale;
+    $('copy-status').textContent='';
+  }
+}
+function generate(){
+  const g=state();
+  if(g.edited){
+    $('confirm').returnValue='cancel';
+    $('confirm').showModal();return;
+  }
+  g.draft=report();g.stale=false;show('draft');
+  $('step-draft').scrollIntoView({block:'start'});
+}
+$('confirm').onclose=()=>{if($('confirm').returnValue==='replace'){state().edited=false;generate()}};
+$('output').oninput=()=>{state().draft=$('output').value;state().edited=true;$('copy-status').textContent=''};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('output').value);$('copy-status').textContent='已复制周报'}
+  catch{$('output').select();$('copy-status').textContent='已选中草稿，请按 ⌘C 或 Ctrl+C 复制'}
+};
+$('week').onchange=()=>{
+  week=+$('week').value;selected=version=filter=0;
+  renderTable();show(tab);
+};
+for(const name of ['review','source','draft'])$('step-'+name).onclick=()=>show(name);
+$('to-review').onclick=()=>{show('review');$('step-review').scrollIntoView()};
+$('generate').onclick=$('regenerate').onclick=generate;
+renderTable();

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>周报助手 · 多车型专项周报 | Project Space</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner">
+    <a class="back" href="../"><span class="mark">P</span> Project Space</a>
+    <span class="demo">公开体验 · 虚构数据</span>
+  </div></header>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">WEEKLY REPORT WORKSPACE</div>
+        <h1>周报助手</h1>
+        <p>把子项进展、需求和缺陷对齐到车型与版本，再整理成负责人周报。</p>
+      </div>
+      <label class="period">周报周期 <select id="week"></select><small>周一至周日 · 北京时间</small></label>
+    </section>
+    <div class="metrics" id="metrics" aria-label="本期概况"></div>
+    <nav class="steps" aria-label="编写流程">
+      <button type="button" id="step-source" aria-controls="sources"><span>01</span> 查看材料</button>
+      <button type="button" id="step-review" aria-controls="review" aria-current="step"><span>02</span> 核对与分区</button>
+      <button type="button" id="step-draft" aria-controls="draft"><span>03</span> 编辑与复制</button>
+    </nav>
+    <section id="sources" aria-labelledby="source-title" hidden>
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="source-title">数据来源与模板</h2><p>此页只切换模拟来源和字段说明，不读取真实系统。</p></div></div>
+        <div class="sources-grid" id="source-settings"></div>
+        <div class="template"><h3>置顶参考入口</h3><p class="muted">选择哪些参考项放在草稿开头。演示只保留参考项名称，不包含真实链接。</p>
+          <div id="reference-settings"></div>
+        </div>
+        <div class="panel-foot"><button type="button" class="primary" id="to-review">去核对材料 →</button></div>
+      </div>
+    </section>
+    <section id="review" aria-labelledby="review-title">
+      <div class="workspace">
+        <div class="panel task-panel">
+          <div class="panel-head"><div><h2 id="review-title">车型专项工作台</h2><p>状态变差、节点变化、待负责人决策，任一命中进汇报区。</p></div></div>
+          <div class="filters" id="filters" aria-label="筛选分区"></div>
+          <div class="table-scroll"><table>
+            <thead><tr><th>车型 / 阶段</th><th>项目状态</th><th>分区依据</th></tr></thead>
+            <tbody id="projects"></tbody>
+          </table></div>
+        </div>
+        <div class="panel detail" id="detail" aria-label="选中车型的版本与材料"></div>
+      </div>
+      <div class="bottom-bar"><p>先核对来源和异常，再生成周报。未确认的事项不会当成已交付。</p><button type="button" class="primary" id="generate">生成负责人周报 →</button></div>
+    </section>
+    <section id="draft" aria-labelledby="draft-title" hidden>
+      <div class="panel">
+        <div class="panel-head"><div><h2 id="draft-title">负责人周报草稿</h2><p>保留项目组合总览、项目汇报区和项目飞阅区。修改后可直接复制。</p></div></div>
+        <p class="notice" id="stale" hidden>来源设置或核对结果有变化。旧稿保留，点击「重新生成」可更新。</p>
+        <div class="editor-actions">
+          <button type="button" class="secondary" id="regenerate">重新生成</button>
+          <button type="button" class="primary" id="copy">复制周报</button>
+          <span id="copy-status" role="status"></span>
+        </div>
+        <label class="sr-only" for="output">可编辑的 Markdown 周报</label>
+        <textarea id="output" spellcheck="false" rows="25"></textarea>
+      </div>
+    </section>
+    <dialog id="confirm">
+      <h2>重新生成草稿？</h2>
+      <p>这会覆盖你手动编辑过的内容。你可以先复制保存。</p>
+      <form method="dialog"><button value="cancel" class="secondary" autofocus>保留草稿</button><button value="replace" class="primary">重新生成</button></form>
+    </dialog>
+    <noscript>请启用 JavaScript，才能使用周报助手。</noscript>
+  </main>
+  <footer class="shell foot">Project Space · 周报助手　｜　模拟数据仅用于展示，不上传、不回写、不自动发送。刷新页面恢复初始示例。</footer>
+</body>
+</html>
