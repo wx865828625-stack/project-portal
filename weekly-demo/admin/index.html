@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,noarchive,nofollow,nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6+cejURW1JazJylEzXisl+ec05Lsj8D9qbhHgDzgGuY='; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; frame-src 'self' about:; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <title>周报助手 · 管理员专区</title>
+  <link rel="stylesheet" href="access.css">
+  <script type="module" src="access.mjs"></script>
+</head>
+<body>
+  <header><a href="../">‹ 返回周报助手</a><span>Project Space　/　管理员专区</span></header>
+  <main>
+    <div class="eyebrow">WEEKLY REPORTS</div>
+    <h1>周报助手</h1>
+    <section id="welcome" hidden>
+      <p>使用已有的 GitHub 账号登录，在「周报助手 · 实际成品」中下载网页，双击即可查看。</p>
+      <a class="action" target="_blank" rel="noreferrer" href="https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2Fwx865828625-stack%2Fproject-portal-admin%23user-content-weekly">使用 GitHub 管理员登录 ↗</a>
+      <label class="select">已有管理员文件？<input id="file" type="file" accept=".html,text/html"></label>
+    </section>
+    <section id="controls" hidden>
+      <p>本机周报已验证。</p>
+      <button id="view">查看实际成品 →</button>
+      <button id="forget" class="exit">关闭周报</button>
+    </section>
+    <div id="state" role="status" aria-live="polite"></div>
+    <footer>仅在私人设备使用。文件只在本机读取，不上传。退出后下载的文件仍在电脑上，请勿转发。</footer>
+  </main>
+  <div id="viewer" hidden></div>
+</body>
+</html>

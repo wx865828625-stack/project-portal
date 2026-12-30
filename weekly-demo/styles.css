@@ -9,7 +9,7 @@
 @media(max-width:860px){.workspace{grid-template-columns:1fr}}@media(max-width:550px){.shell{width:calc(100% - 24px)}.hero{flex-direction:column;align-items:stretch;padding:18px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:7px 9px}.metric strong{margin-right:4px}.steps button{font-size:.8rem;padding:7px 3px}.steps button span{margin-right:2px}.bottom-bar{align-items:stretch;flex-direction:column}.fields{grid-template-columns:1fr}.foot{padding-block:16px}}
 .versions.topics button{display:inline-flex;align-items:center;gap:5px;min-height:34px}
 .topics .pill{font-size:.73rem;padding:2px 5px}
-
+.weekly-access{display:flex;align-items:center;gap:14px}.weekly-access a{color:var(--blue);font-size:.87rem;font-weight:650;text-decoration:none}.weekly-access a:hover{text-decoration:underline}@media(max-width:540px){.weekly-access .demo{display:none}}
 /* Report preview: use the workspace palette but read like a finished document. */
 .draft-modes{display:inline-flex;flex-wrap:wrap;gap:3px;background:#edf2f9;border:1px solid var(--line);border-radius:9px;padding:3px}
 .draft-modes button{font-size:.9rem;font-weight:700;background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 10px;color:var(--muted)}

@@ -1,0 +1,23 @@
+.select{display:block;padding-top:20px;border-top:1px solid #dbe4ef;color:#3d5170}.action{margin-bottom:22px}input[type=file]{padding:8px;font-size:.83rem}input::file-selector-button{font:inherit;border:0;border-radius:5px;background:#eaf1fa;color:#214576;padding:7px 9px;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;color:#14294b;background:#f3f7fc;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;gap:1rem;background:white;border-bottom:1px solid #d9e2ef;font-size:.9rem}
+main{width:min(440px,92vw);margin:10vh auto;padding:clamp(22px,5vw,40px);background:white;border-radius:16px;border:1px solid #dbe4ef;box-shadow:0 12px 35px #2549760c}
+h1{margin:4px 0;font-size:2rem;letter-spacing:.02em}
+p{margin:0 0 24px;color:#576985}
+a,.eyebrow{color:#2054a5;text-decoration:none;font-weight:650}
+.eyebrow{font-size:.75rem;letter-spacing:.1em}
+label{display:block;margin:14px 0;font-size:.92rem}
+input,button,.action{display:block;width:100%;font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #bfcede}
+input{margin-top:6px;font-size:16px}
+button,.action{cursor:pointer;background:#244f9e;color:white;border:0;font-weight:600;text-align:center;margin-top:22px}
+.exit{background:#eaf1fa;color:#214576;margin-top:10px}
+footer{margin-top:24px;padding-top:16px;border-top:1px solid #dbe4ef;font-size:.9rem}
+a:hover{text-decoration:underline}
+
+[hidden]{display:none!important}
+#state{color:#a02d2d;font-size:.9rem;margin-top:12px}
+button:disabled{opacity:.65;cursor:wait}
+footer{font-weight:400;color:#526785}
+#viewer,iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f5f8fc}
+@media(max-width:500px){main{margin:5vh auto}header span{font-size:.76rem}}
